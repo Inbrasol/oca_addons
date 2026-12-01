@@ -1,0 +1,102 @@
+<!-- Copyright 2017 ForgeFlow S.L.
+     License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <record id="view_purchase_configuration" model="ir.ui.view">
+        <field
+            name="name"
+        >res.config.settings.view.form.inherit.purchase - purchase_order_approved</field>
+        <field name="model">res.config.settings</field>
+        <field
+            name="inherit_id"
+            ref="purchase_stock.res_config_settings_view_form_purchase"
+        />
+        <field name="arch" type="xml">
+            <xpath expr="//block[@name='purchase_setting_container']" position="inside">
+                <div class="col-12 col-lg-6 o_setting_box">
+                    <div class="o_setting_left_pane">
+                        <field name="purchase_approve_active" />
+                    </div>
+                    <div class="o_setting_right_pane">
+                        <label for="purchase_approve_active" />
+                        <span
+                            class="fa fa-lg fa-building-o"
+                            title="Values set here are company-specific."
+                            groups="base.group_multi_company"
+                        />
+                        <div class="text-muted">
+                            Adds an extra state in purchase orders previous to 'Purchase Order' state.
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-lg-6 o_setting_box">
+                    <div class="o_setting_right_pane">
+                        <label for="purchase_approve_notification_type" />
+                        <span
+                            class="fa fa-lg fa-building-o"
+                            title="Values set here are company-specific."
+                            groups="base.group_multi_company"
+                        />
+                        <div class="text-muted">
+                            Define cómo se notifica al solicitante en los eventos de aprobación, rechazo y liberación de la orden de compra.
+                        </div>
+                        <div class="content-group mt16">
+                            <field name="purchase_approve_notification_type" class="w-50" />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-lg-6 o_setting_box">
+                    <div class="o_setting_left_pane">
+                        <field name="purchase_approve_push_active" />
+                    </div>
+                    <div class="o_setting_right_pane">
+                        <label for="purchase_approve_push_active" />
+                        <span
+                            class="fa fa-lg fa-building-o"
+                            title="Values set here are company-specific."
+                            groups="base.group_multi_company"
+                        />
+                        <div class="text-muted">
+                            Envía además una notificación push al móvil o navegador del aprobador y del solicitante. Requiere las claves de notificaciones push (VAPID) configuradas en Ajustes generales y que el usuario las haya aceptado en la app.
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-lg-6 o_setting_box">
+                    <div class="o_setting_left_pane">
+                        <field name="purchase_approver_by_user" />
+                    </div>
+                    <div class="o_setting_right_pane">
+                        <label for="purchase_approver_by_user" />
+                        <span
+                            class="fa fa-lg fa-building-o"
+                            title="Values set here are company-specific."
+                            groups="base.group_multi_company"
+                        />
+                        <div class="text-muted">
+                            Toma los aprobadores de la ficha del usuario que solicita la orden (pestaña "Compras" del usuario) en lugar de la lista de la compañía. Si el solicitante no tiene aprobadores definidos, se usa la lista de la compañía como respaldo.
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-lg-6 o_setting_box">
+                    <div class="o_setting_right_pane">
+                        <label for="purchase_approver_ids" />
+                        <span
+                            class="fa fa-lg fa-building-o"
+                            title="Values set here are company-specific."
+                            groups="base.group_multi_company"
+                        />
+                        <div class="text-muted">
+                            Usuarios autorizados a aprobar o rechazar órdenes de compra. Si se deja vacío, aprueba cualquier Administrador de Compras. Con "Aprobador por usuario" activo, esta lista solo se usa para los solicitantes que no tengan aprobadores propios.
+                        </div>
+                        <div class="content-group mt16">
+                            <field
+                                name="purchase_approver_ids"
+                                widget="many2many_tags"
+                                options="{'no_create': True}"
+                            />
+                        </div>
+                    </div>
+                </div>
+            </xpath>
+        </field>
+    </record>
+</odoo>

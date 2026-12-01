@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="view_account_invoice_report_search_manufacturer" model="ir.ui.view">
+        <field name="inherit_id" ref="account.view_account_invoice_report_search" />
+        <field name="model">account.invoice.report</field>
+        <field name="arch" type="xml">
+            <filter name="category_product" position="after">
+                <filter
+                    string="Fabricante"
+                    name="manufacturer"
+                    context="{'group_by':'manufacturer_id'}"
+                />
+                <filter
+                    string="Titular"
+                    name="holder"
+                    context="{'group_by':'holder_id'}"
+                />
+                <filter
+                    string="Categoría de Fabricante"
+                    name="manufacturer_category"
+                    context="{'group_by':'manufacturer_category_id'}"
+                />
+                <filter
+                    string="Clasificación de Fabricante"
+                    name="manufacturer_classification"
+                    context="{'group_by':'manufacturer_classification_id'}"
+                />
+            </filter>
+        </field>
+    </record>
+</odoo>

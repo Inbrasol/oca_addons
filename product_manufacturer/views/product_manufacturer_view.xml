@@ -1,0 +1,128 @@
+<?xml version="1.0" ?>
+<!-- Vista de campos de fabricante para productos -->
+<odoo>
+    <!-- Campos de fabricante en producto -->
+    <record id="product_template_manufacturer_form_view" model="ir.ui.view">
+        <field name="name">product.template.form - product_manufacturer</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_form_view" />
+        <field name="arch" type="xml">
+            <xpath expr="//sheet" position="inside">
+                <group name="manufacturer" string="Fabricante">
+                    <group>
+                        <!-- Solo contactos con etiqueta Fabricante, no permite crear -->
+                        <field name="manufacturer_id" string="Fabricante"
+                            domain="[('category_id.name', '=', 'Fabricante')]"
+                            options="{'no_create': True, 'no_create_edit': True}" />
+                        <!-- Solo contactos con etiqueta Titular, no permite crear -->
+                        <field name="holder_id" string="Titular"
+                            domain="[('category_id.name', '=', 'Titular')]"
+                            options="{'no_create': True, 'no_create_edit': True}" />
+                        <field name="allowed_category_ids" invisible="1" />
+                        <!-- Solo categorías del fabricante seleccionado, no permite crear -->
+                        <field name="manufacturer_category_id"
+                            domain="[('id', 'in', allowed_category_ids)]"
+                            options="{'no_create': True, 'no_create_edit': True}" />
+                        <field name="manufacturer_classification_id"
+                            options="{'no_create': True, 'no_create_edit': True}" />
+                    </group>
+                    <group>
+                        <field name="manufacturer_pname" string="Nombre de Producto del Fabricante" />
+                        <field name="manufacturer_pref" string="Código de Producto del Fabricante" />
+                        <field name="manufacturer_purl" string="URL de Producto del Fabricante" widget="url" />
+                    </group>
+                </group>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Renombrar etiqueta categ_id a Subcategoría en form -->
+    <record id="product_template_form_view_categ_label" model="ir.ui.view">
+        <field name="name">product.template.form.categ.label</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_form_view" />
+        <field name="arch" type="xml">
+            <field name="categ_id" position="attributes">
+                <attribute name="string">Subcategoría</attribute>
+            </field>
+        </field>
+    </record>
+
+    <!-- Agregar campos parent_categ_id y main_categ_id en form -->
+    <record id="product_template_form_view_categ_hierarchy" model="ir.ui.view">
+        <field name="name">product.template.form.categ.hierarchy</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_form_view" />
+        <field name="arch" type="xml">
+            <field name="categ_id" position="before">
+                <field name="main_categ_id" readonly="1" />
+                <field name="parent_categ_id" readonly="1" />
+            </field>
+        </field>
+    </record>
+
+    <!-- Agregar campos en vista list como opcionales -->
+    <record id="product_template_list_view_categ_hierarchy" model="ir.ui.view">
+        <field name="name">product.template.list.categ.hierarchy</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_tree_view" />
+        <field name="arch" type="xml">
+            <field name="categ_id" position="attributes">
+                <attribute name="string">Subcategoría</attribute>
+            </field>
+            <field name="categ_id" position="after">
+                <field name="parent_categ_id" string="Categoría" optional="hide" />
+                <field name="main_categ_id" string="Clase" optional="hide" />
+                <field name="manufacturer_id" string="Fabricante" optional="hide" />
+            </field>
+        </field>
+    </record>
+
+    <!-- Campos en variante de producto -->
+    <record id="product_product_view_form_easy_inherit_product_manufacturer" model="ir.ui.view">
+        <field name="name">product.product.view.form.easy.inherit.product.manufacturer</field>
+        <field name="model">product.product</field>
+        <field name="inherit_id" ref="product.product_variant_easy_edit_view" />
+        <field name="arch" type="xml">
+            <sheet position="inside">
+                <group name="manufacturer" string="Fabricante">
+                    <group>
+                        <field name="manufacturer_id" string="Fabricante"
+                            domain="[('category_id.name', '=', 'Fabricante')]"
+                            options="{'no_create': True, 'no_create_edit': True}" />
+                        <field name="holder_id" string="Titular"
+                            domain="[('category_id.name', '=', 'Titular')]"
+                            options="{'no_create': True, 'no_create_edit': True}" />
+                        <field name="manufacturer_category_id"
+                            options="{'no_create': True, 'no_create_edit': True}" />
+                    </group>
+                    <group>
+                        <field name="manufacturer_pname" string="Nombre de Producto del Fabricante" />
+                        <field name="manufacturer_pref" string="Código de Producto del Fabricante" />
+                        <field name="manufacturer_purl" string="URL de Producto del Fabricante" widget="url" />
+                    </group>
+                </group>
+            </sheet>
+        </field>
+    </record>
+
+    <!-- Filtros de búsqueda -->
+    <record id="product_template_search_view_manufacturer" model="ir.ui.view">
+        <field name="name">product.template.search.manufacturer</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_search_view" />
+        <field name="arch" type="xml">
+            <search position="inside">
+                <field name="manufacturer_id" string="Fabricante" />
+                <field name="parent_categ_id" string="Categoría" />
+                <field name="main_categ_id" string="Clase" />
+                <separator/>
+                <filter string="Fabricante" name="group_manufacturer" context="{'group_by': 'manufacturer_id'}" />
+                <filter string="Titular" name="group_holder" context="{'group_by': 'holder_id'}" />
+                <filter string="Categoría de Fabricante" name="group_manufacturer_category" context="{'group_by': 'manufacturer_category_id'}" />
+                <filter string="Categoría" name="group_parent_categ" context="{'group_by': 'parent_categ_id'}" />
+                <filter string="Clase" name="group_main_categ" context="{'group_by': 'main_categ_id'}" />
+            </search>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,269 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ============ PLAN / TARIFA ============ -->
+    <record id="view_pricelist_qty_plan_tree" model="ir.ui.view">
+        <field name="name">product.pricelist.qty.plan.tree</field>
+        <field name="model">product.pricelist.qty.plan</field>
+        <field name="arch" type="xml">
+            <list string="Tarifas por cantidad" decoration-muted="state == 'cancelado'"
+                  decoration-info="state == 'tabla'">
+                <field name="name"/>
+                <field name="pricelist_id"/>
+                <field name="product_count" string="Productos"/>
+                <field name="cell_count" string="Celdas"/>
+                <field name="item_count" string="Items" optional="show"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+                <field name="state" widget="badge"
+                       decoration-success="state == 'aplicado'"
+                       decoration-info="state == 'tabla'"
+                       decoration-danger="state == 'cancelado'"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_pricelist_qty_plan_form" model="ir.ui.view">
+        <field name="name">product.pricelist.qty.plan.form</field>
+        <field name="model">product.pricelist.qty.plan</field>
+        <field name="arch" type="xml">
+            <form string="Tarifa por cantidad">
+                <header>
+                    <button name="action_generate_cells" type="object"
+                            string="1. Generar tabla" class="btn-primary"
+                            invisible="state == 'cancelado'"
+                            help="Crea las filas de productos x rangos."/>
+                    <button name="action_export_template" type="object"
+                            string="2. Exportar plantilla Excel"
+                            invisible="state == 'cancelado'"/>
+                    <button name="action_open_import_wizard" type="object"
+                            string="3. Importar Excel"
+                            invisible="state in ('borrador', 'cancelado')"/>
+                    <button name="action_generate_pricelist" type="object"
+                            string="4. Generar tarifa" class="btn-primary"
+                            invisible="state in ('borrador', 'cancelado')"
+                            help="Vuelca los precios a la lista de precios nativa (Ventas + POS)."/>
+                    <button name="action_cancel" type="object"
+                            string="Cancelar"
+                            confirm="Se eliminarán de la lista de precios los items generados por esta tarifa. Los precios cargados se conservan. ¿Continuar?"
+                            invisible="state == 'cancelado'"/>
+                    <button name="action_reset_to_draft" type="object"
+                            string="Volver a borrador"
+                            invisible="state != 'cancelado'"/>
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="borrador,tabla,aplicado"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_cells" type="object"
+                                class="oe_stat_button" icon="fa-table"
+                                invisible="cell_count == 0">
+                            <field name="cell_count" widget="statinfo" string="Celdas"/>
+                        </button>
+                        <button name="action_view_items" type="object"
+                                class="oe_stat_button" icon="fa-list-ul"
+                                invisible="item_count == 0">
+                            <field name="item_count" widget="statinfo" string="Items"/>
+                        </button>
+                        <button name="action_view_final_table" type="object"
+                                class="oe_stat_button" icon="fa-th"
+                                string="Ver tabla final"/>
+                    </div>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="Ej. Tarifa Ferretería 2026"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="pricelist_id"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                            <field name="currency_id" invisible="1"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Segmentos" name="ranges">
+                            <field name="range_ids">
+                                <list editable="bottom">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="name"/>
+                                    <field name="default_min_qty"/>
+                                    <field name="default_uom_id"
+                                           options="{'no_create': True}"
+                                           optional="show"/>
+                                </list>
+                            </field>
+                            <p class="text-muted">
+                                Define los segmentos de precio como texto (p. ej.
+                                <i>Público General</i>, <i>Menudeo Fidelidad</i>,
+                                <i>Mayorista</i>, <i>Distribución</i>). La
+                                <b>unidad mínima por defecto</b> prellena las celdas
+                                al generar la tabla; luego puedes ajustarla por producto.
+                            </p>
+                        </page>
+                        <page string="Productos a incluir" name="products">
+                            <group>
+                                <field name="categ_ids" widget="many2many_tags"/>
+                                <field name="product_tmpl_ids" widget="many2many_tags"/>
+                            </group>
+                        </page>
+                        <page string="Precios cargados" name="cells">
+                            <field name="cell_ids" readonly="state == 'cancelado'">
+                                <list editable="bottom" create="0">
+                                    <field name="default_code" readonly="1" optional="show"/>
+                                    <field name="product_id" readonly="1"/>
+                                    <field name="range_id" readonly="1"/>
+                                    <field name="allowed_uom_ids" column_invisible="1" widget="many2many_tags"/>
+                                    <field name="min_qty"/>
+                                    <field name="product_uom_id"
+                                           options="{'no_create': True}"
+                                           domain="[('id', 'in', allowed_uom_ids)]"
+                                           optional="show"/>
+                                    <field name="price"/>
+                                    <field name="currency_id" column_invisible="1"/>
+                                    <field name="pricelist_item_id" readonly="1" optional="hide"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                    <div class="alert alert-info" role="alert">
+                        Flujo: <b>1)</b> define segmentos y productos · <b>2)</b> Generar tabla ·
+                        <b>3)</b> Exportar plantilla, llenar precio y unidad mínima en Excel e Importar ·
+                        <b>4)</b> Generar tarifa para que aplique en Ventas y POS.
+                    </div>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_pricelist_qty_plan_search" model="ir.ui.view">
+        <field name="name">product.pricelist.qty.plan.search</field>
+        <field name="model">product.pricelist.qty.plan</field>
+        <field name="arch" type="xml">
+            <search string="Buscar tarifas">
+                <field name="name"/>
+                <field name="pricelist_id"/>
+                <filter string="Borrador" name="f_borrador"
+                        domain="[('state', '=', 'borrador')]"/>
+                <filter string="Pendiente de generar" name="f_tabla"
+                        domain="[('state', '=', 'tabla')]"/>
+                <filter string="Aplicadas" name="f_aplicado"
+                        domain="[('state', '=', 'aplicado')]"/>
+                <separator/>
+                <filter string="Canceladas" name="f_cancelado"
+                        domain="[('state', '=', 'cancelado')]"/>
+                <filter string="Archivadas" name="f_inactive"
+                        domain="[('active', '=', False)]"/>
+                <group>
+                    <filter string="Estado" name="g_state"
+                            context="{'group_by': 'state'}"/>
+                    <filter string="Lista de precios" name="g_pricelist"
+                            context="{'group_by': 'pricelist_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_pricelist_qty_plan" model="ir.actions.act_window">
+        <field name="name">Tarifa por cantidad</field>
+        <field name="res_model">product.pricelist.qty.plan</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_pricelist_qty_plan_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Crea tu primera tarifa por cantidad</p>
+            <p>Define los segmentos de precio, genera la tabla de productos, carga el
+               precio y la unidad mínima de cada segmento (a mano o por Excel) y genera
+               los items en la lista de precios.</p>
+        </field>
+    </record>
+
+    <!-- ============ ASISTENTE DE IMPORTACIÓN ============ -->
+    <record id="view_pricelist_qty_plan_import_form" model="ir.ui.view">
+        <field name="name">product.pricelist.qty.plan.import.form</field>
+        <field name="model">product.pricelist.qty.plan.import</field>
+        <field name="arch" type="xml">
+            <form string="Importar precios">
+                <group>
+                    <field name="plan_id" readonly="1"/>
+                    <field name="filename" invisible="1"/>
+                    <field name="file" filename="filename"/>
+                    <field name="create_missing_ranges"/>
+                    <field name="create_missing_cells"/>
+                </group>
+                <p class="text-muted">
+                    El archivo debe identificar el producto con la columna <b>id</b>
+                    (ID externo, recomendado) o <b>codigo</b>, y traer por cada segmento
+                    hasta tres columnas: <b>PRECIO &lt;segmento&gt;</b>,
+                    <b>UND MIN &lt;segmento&gt;</b> y (opcional) <b>UDM &lt;segmento&gt;</b>
+                    con el nombre de la unidad de medida (p. ej. <i>PRECIO Mayorista</i>,
+                    <i>UND MIN Mayorista</i>, <i>UDM Mayorista</i> = "Docena").
+                    La columna UDM es opcional: si la llenas, ese precio se ofrece como
+                    precio por unidad de medida en el Punto de Venta.
+                    Sugerencia: usa el botón "Exportar plantilla Excel" para obtener el formato.
+                </p>
+                <footer>
+                    <button name="action_import" type="object"
+                            string="Importar" class="btn-primary"/>
+                    <button string="Cancelar" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <!-- ============ PIVOT / TREE DE CELDAS (vista tabla del plan) ============ -->
+    <record id="view_pricelist_qty_cell_pivot" model="ir.ui.view">
+        <field name="name">product.pricelist.qty.plan.cell.pivot</field>
+        <field name="model">product.pricelist.qty.plan.cell</field>
+        <field name="arch" type="xml">
+            <pivot string="Precios cargados" disable_linking="1">
+                <field name="product_id" type="row"/>
+                <field name="range_id" type="col"/>
+                <field name="price" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="view_pricelist_qty_cell_tree" model="ir.ui.view">
+        <field name="name">product.pricelist.qty.plan.cell.tree</field>
+        <field name="model">product.pricelist.qty.plan.cell</field>
+        <field name="arch" type="xml">
+            <list string="Precios cargados" editable="bottom" create="0">
+                <field name="default_code" readonly="1" optional="show"/>
+                <field name="product_id" readonly="1"/>
+                <field name="range_id" readonly="1"/>
+                <field name="allowed_uom_ids" column_invisible="1" widget="many2many_tags"/>
+                <field name="min_qty"/>
+                <field name="product_uom_id"
+                       options="{'no_create': True}"
+                       domain="[('id', 'in', allowed_uom_ids)]"
+                       optional="show"/>
+                <field name="price"/>
+                <field name="currency_id" column_invisible="1"/>
+                <field name="plan_id" column_invisible="1"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_pricelist_qty_cell_search" model="ir.ui.view">
+        <field name="name">product.pricelist.qty.plan.cell.search</field>
+        <field name="model">product.pricelist.qty.plan.cell</field>
+        <field name="arch" type="xml">
+            <search string="Precios">
+                <field name="product_id"/>
+                <field name="plan_id"/>
+                <field name="categ_id"/>
+                <group>
+                    <filter string="Tarifa" name="g_plan" context="{'group_by': 'plan_id'}"/>
+                    <filter string="Categoría" name="g_categ" context="{'group_by': 'categ_id'}"/>
+                    <filter string="Segmento" name="g_segment" context="{'group_by': 'range_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <menuitem id="menu_pricelist_qty_plan"
+              name="Tarifa por cantidad"
+              parent="sale.product_menu_catalog"
+              action="action_pricelist_qty_plan"
+              groups="product.group_product_pricelist"
+              sequence="34"/>
+
+</odoo>

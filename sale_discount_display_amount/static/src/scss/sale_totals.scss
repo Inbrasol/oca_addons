@@ -1,0 +1,33 @@
+// Extra rows in the sale order totals column (SUNAT bases, discounts).
+// Same rule lives in l10n_pe_sale_extension: each module works alone and
+// together they render one aligned column with Odoo's tax totals.
+$o-sale-totals-amount-width: 9rem;
+
+.o_form_view .o_sale_totals_aligned {
+    .o_sale_totals_grid {
+        display: grid;
+        grid-template-columns: auto minmax($o-sale-totals-amount-width, auto);
+        justify-content: end;
+        align-items: baseline;
+        row-gap: 0.15rem;
+
+        > .o_form_label {
+            text-align: right;
+        }
+        > .o_field_widget {
+            justify-content: flex-end;
+            text-align: right;
+            white-space: nowrap;
+        }
+    }
+
+    // Odoo's tax totals table: same amount column width as the grids above.
+    .o_field_account-tax-totals-field {
+        td.o_list_monetary,
+        td.o_tax_group {
+            width: $o-sale-totals-amount-width;
+            min-width: $o-sale-totals-amount-width;
+            text-align: right;
+        }
+    }
+}

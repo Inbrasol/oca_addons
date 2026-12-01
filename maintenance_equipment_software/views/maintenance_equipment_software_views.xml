@@ -1,0 +1,317 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <!-- Software Tree View -->
+    <record id="maintenance_equipment_software_view_list" model="ir.ui.view">
+        <field name="name">maintenance.equipment.software.view.list</field>
+        <field name="model">maintenance.equipment.software</field>
+        <field name="arch" type="xml">
+            <list string="Software" decoration-muted="state == 'deprecated'" decoration-danger="state == 'expired'">
+                <field name="display_name"/>
+                <field name="category_id"/>
+                <field name="license_type"/>
+                <field name="used_licenses"/>
+                <field name="total_licenses"/>
+                <field name="expiry_date"/>
+                <field name="state"/>
+                <field name="vendor_id"/>
+                <field name="cost" sum="Total Cost"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- Software Form View -->
+    <record id="maintenance_equipment_software_view_form" model="ir.ui.view">
+        <field name="name">maintenance.equipment.software.view.form</field>
+        <field name="model">maintenance.equipment.software</field>
+        <field name="arch" type="xml">
+            <form string="Software">
+                <header>
+                    <field name="state" widget="statusbar" options="{'clickable': '1'}"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_equipment"
+                                type="object"
+                                class="oe_stat_button"
+                                icon="fa-desktop">
+                            <field name="equipment_count" widget="statinfo" string="Equipment"/>
+                        </button>
+                        <button name="action_view_licenses"
+                                type="object"
+                                class="oe_stat_button"
+                                icon="fa-key"
+                                groups="maintenance_equipment_software.group_software_user">
+                            <div class="o_field_widget o_stat_info">
+                                <span class="o_stat_value">
+                                    <field name="used_licenses"/>/<field name="total_licenses"/>
+                                </span>
+                                <span class="o_stat_text">Licenses</span>
+                            </div>
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" placeholder="Software Name"/>
+                        </h1>
+                        <h2>
+                            <field name="version" placeholder="Version"/>
+                        </h2>
+                    </div>
+                    <group>
+                        <group string="Basic Information">
+                            <field name="category_id"/>
+                            <field name="license_type"/>
+                            <field name="vendor"/>
+                            <field name="owner_user_id"/>
+                        </group>
+                        <group string="License Management">
+                            <field name="total_licenses"/>
+                            <field name="used_licenses"/>
+                            <field name="available_licenses"/>
+                        </group>
+                    </group>
+                    <group>
+                        <group string="Commercial Information">
+                            <field name="vendor_id"/>
+                            <field name="cost"/>
+                            <field name="cost_per_license"/>
+                            <field name="date"/>
+                        </group>
+                        <group string="Important Dates">
+                            <field name="expiry_date"/>
+                            <field name="support_expiry_date"/>
+                            <field name="warranty_date"/>
+                        </group>
+                    </group>
+                    <group string="Additional Information">
+                        <group>
+                            <field name="serial_no"/>
+                            <field name="sequence"/>
+                        </group>
+                        <group>
+                            <field name="active"/>
+                        </group>
+                    </group>
+                    <group string="Description">
+                        <field name="description" nolabel="1"/>
+                    </group>
+                    <notebook>
+                        <page string="License Codes" groups="maintenance_equipment_software.group_license_manager">
+                            <field name="license_code_ids">
+                                <list editable="bottom">
+                                    <field name="license_key" password="True"/>
+                                    <field name="activation_key"/>
+                                    <field name="equipment_id"/>
+                                    <field name="state"/>
+                                    <field name="expiry_date"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Equipment Assignments">
+                            <field name="equipment_ids">
+                                <list decoration-muted="not is_active">
+                                    <field name="equipment_id"/>
+                                    <field name="start_date"/>
+                                    <field name="end_date"/>
+                                    <field name="state"/>
+                                    <field name="license_id"/>
+                                    <field name="is_active" invisible="1"/>
+                                </list>
+                                <form>
+                                    <group>
+                                        <group>
+                                            <field name="equipment_id"/>
+                                            <field name="software_id"/>
+                                            <field name="license_id"/>
+                                        </group>
+                                        <group>
+                                            <field name="start_date"/>
+                                            <field name="end_date"/>
+                                            <field name="state"/>
+                                        </group>
+                                    </group>
+                                    <group>
+                                        <group>
+                                            <field name="installation_path"/>
+                                            <field name="version_installed"/>
+                                        </group>
+                                    </group>
+                                    <group string="Notes">
+                                        <field name="notes" nolabel="1"/>
+                                    </group>
+                                </form>
+                            </field>
+                        </page>
+                        <page string="Legacy" groups="base.group_no_one">
+                            <group string="Legacy Fields (Deprecated)">
+                                <field name="license"/>
+                                <field name="note"/>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Software Kanban View -->
+    <record id="maintenance_equipment_software_view_kanban" model="ir.ui.view">
+        <field name="name">maintenance.equipment.software.view.kanban</field>
+        <field name="model">maintenance.equipment.software</field>
+        <field name="arch" type="xml">
+            <kanban>
+                <field name="display_name"/>
+                <field name="category_id"/>
+                <field name="license_type"/>
+                <field name="used_licenses"/>
+                <field name="total_licenses"/>
+                <field name="state"/>
+                <field name="equipment_count"/>
+                <templates>
+                    <t t-name="kanban-box">
+                        <div class="oe_kanban_card oe_kanban_global_click">
+                            <div class="oe_kanban_content">
+                                <div class="o_kanban_record_top mb16">
+                                    <div class="o_kanban_record_headings">
+                                        <strong class="o_kanban_record_title">
+                                            <field name="display_name"/>
+                                        </strong>
+                                        <br/>
+                                        <small class="o_kanban_record_subtitle text-muted">
+                                            <field name="category_id"/>
+                                        </small>
+                                    </div>
+                                    <div class="o_kanban_manage_button_section">
+                                        <a class="o_kanban_manage_toggle_button" href="#"><i class="fa fa-ellipsis-v"/></a>
+                                    </div>
+                                </div>
+                                <div class="o_kanban_record_body">
+                                    <div class="o_kanban_tags_section">
+                                        <span class="badge badge-pill" t-att-title="record.license_type.value">
+                                            <field name="license_type"/>
+                                        </span>
+                                        <span class="badge badge-pill" t-if="record.state.raw_value == 'expired'" 
+                                              style="background-color: #d9534f; color: white;">
+                                            Expired
+                                        </span>
+                                    </div>
+                                    <div class="mt8">
+                                        <i class="fa fa-desktop"/> <field name="equipment_count"/> Equipment
+                                        <br/>
+                                        <i class="fa fa-key"/> <field name="used_licenses"/>/<field name="total_licenses"/> Licenses
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <!-- Software Search View -->
+    <record id="maintenance_equipment_software_view_search" model="ir.ui.view">
+        <field name="name">maintenance.equipment.software.view.search</field>
+        <field name="model">maintenance.equipment.software</field>
+        <field name="arch" type="xml">
+            <search string="Software">
+                <field name="name"/>
+                <field name="version"/>
+                <field name="vendor"/>
+                <field name="category_id"/>
+                <field name="vendor_id"/>
+                <separator/>
+                <filter name="active_software" string="Active" domain="[('state', '=', 'active')]"/>
+                <filter name="trial_software" string="Trial" domain="[('license_type', '=', 'trial')]"/>
+                <filter name="expired_software" string="Expired" domain="[('state', '=', 'expired')]"/>
+                <separator/>
+                <filter name="available_licenses" string="Available Licenses" domain="[('available_licenses', '>', 0)]"/>
+                <filter name="no_licenses" string="No Available Licenses" domain="[('available_licenses', '=', 0)]"/>
+                <separator/>
+                <filter name="expiring_soon" string="Expiring Soon"
+                        domain="[('expiry_date', '!=', False), ('expiry_date', '&gt;=', context_today().strftime('%Y-%m-%d'))]"/>
+                <group>
+                    <filter name="group_category" string="Category" context="{'group_by': 'category_id'}"/>
+                    <filter name="group_license_type" string="License Type" context="{'group_by': 'license_type'}"/>
+                    <filter name="group_state" string="State" context="{'group_by': 'state'}"/>
+                    <filter name="group_vendor" string="Vendor" context="{'group_by': 'vendor_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- Actions -->
+    <record id="action_maintenance_equipment_software" model="ir.actions.act_window">
+        <field name="name">Software Management</field>
+        <field name="res_model">maintenance.equipment.software</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="context">{'search_default_active_software': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Add software to your inventory
+            </p>
+            <p>
+                Track software licenses, manage assignments to equipment, and monitor license usage.
+            </p>
+        </field>
+    </record>
+
+    <!-- Menu -->
+    <menuitem
+        id="menu_software_form"
+        name="Software"
+        parent="maintenance.menu_maintenance_title"
+        action="action_maintenance_equipment_software"
+        groups="maintenance.group_equipment_manager,base.group_user"
+        sequence="10"/>
+
+    <!-- Backward compatibility -->
+    <record id="maintenance_equipment_software_action" model="ir.actions.act_window">
+        <field name="name">Maintenance Equipment Software</field>
+        <field name="res_model">maintenance.equipment.software</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="context">{'search_default_active_software': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Add software to your inventory
+            </p>
+            <p>
+                Track software licenses, manage assignments to equipment, and monitor license usage.
+            </p>
+        </field>
+    </record>
+
+    <!-- Legacy view IDs for backward compatibility -->
+    <record id="view_maintenance_equipment_software_list" model="ir.ui.view">
+        <field name="name">maintenance.equipment.software.view.list.legacy</field>
+        <field name="model">maintenance.equipment.software</field>
+        <field name="inherit_id" ref="maintenance_equipment_software_view_list"/>
+        <field name="arch" type="xml">
+            <list position="attributes">
+                <attribute name="string">Software (Legacy)</attribute>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_maintenance_equipment_software_form" model="ir.ui.view">
+        <field name="name">maintenance.equipment.software.view.form.legacy</field>
+        <field name="model">maintenance.equipment.software</field>
+        <field name="inherit_id" ref="maintenance_equipment_software_view_form"/>
+        <field name="arch" type="xml">
+            <form position="attributes">
+                <attribute name="string">Software (Legacy)</attribute>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_maintenance_equipment_software_kanban" model="ir.ui.view">
+        <field name="name">maintenance.equipment.software.view.kanban.legacy</field>
+        <field name="model">maintenance.equipment.software</field>
+        <field name="inherit_id" ref="maintenance_equipment_software_view_kanban"/>
+        <field name="arch" type="xml">
+            <kanban position="attributes">
+                <attribute name="string">Software (Legacy)</attribute>
+            </kanban>
+        </field>
+    </record>
+</odoo>

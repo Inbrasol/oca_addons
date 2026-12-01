@@ -1,0 +1,186 @@
+<!-- Copyright 2017 ForgeFlow S.L.
+     License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <!-- ================================================================
+         FORMULARIO: purchase.order
+         Hereda de purchase.purchase_order_form (vista core Odoo 19)
+    ================================================================ -->
+    <record id="purchase_order_form" model="ir.ui.view">
+        <field name="name">purchase.order.form - purchase_order_approved</field>
+        <field name="model">purchase.order</field>
+        <field name="inherit_id" ref="purchase.purchase_order_form"/>
+        <field name="arch" type="xml">
+
+            <!-- 0. Campo técnico para controlar visibilidad de botones -->
+            <field name="state" position="before">
+                <field name="user_can_approve" invisible="1"/>
+                <field name="approval_required" invisible="1"/>
+            </field>
+
+            <!-- 0b. Como en ventas: si la orden necesita aprobación,
+                     "Enviar a aprobación" sustituye a "Confirmar orden". -->
+            <xpath expr="//button[@id='draft_confirm']" position="attributes">
+                <attribute name="invisible">state != 'draft' or approval_required</attribute>
+            </xpath>
+            <xpath expr="//button[@id='bid_confirm']" position="attributes">
+                <attribute name="invisible">state != 'sent' or approval_required</attribute>
+            </xpath>
+            <xpath expr="//button[@id='bid_confirm']" position="before">
+                <button
+                    name="action_send_for_approval"
+                    type="object"
+                    string="Enviar a aprobación"
+                    class="oe_highlight"
+                    invisible="state not in ['draft', 'sent'] or not approval_required"
+                    data-hotkey="q"
+                />
+            </xpath>
+
+            <!-- 1. Barra de estado: mostrar también approved y rejected -->
+            <field name="state" position="attributes">
+                <attribute name="statusbar_visible">draft,sent,to approve,approved,purchase,rejected</attribute>
+            </field>
+
+            <!-- 2. "Volver a Borrador": permitir desde approved y rejected también -->
+            <button name="button_draft" position="attributes">
+                <attribute name="invisible">state not in ['cancel', 'to approve', 'approved', 'rejected']</attribute>
+            </button>
+
+            <!-- 3. "Cancelar": incluir estados aprobados -->
+            <button name="button_cancel" position="attributes">
+                <attribute name="invisible">state not in ['draft', 'to approve', 'approved', 'sent', 'purchase']</attribute>
+            </button>
+
+            <!-- 4. "Aprobar": renombrar y mostrar solo a los aprobadores.
+                     Se elimina la restricción estática por grupo (groups) para
+                     controlar la visibilidad dinámicamente con user_can_approve. -->
+            <button name="button_approve" position="attributes">
+                <attribute name="string">Aprobar</attribute>
+                <attribute name="groups"></attribute>
+                <attribute name="invisible">state != 'to approve' or not user_can_approve</attribute>
+            </button>
+
+            <!-- 5. Agregar botones "Rechazar" y "Liberar como OC" después de "Aprobar" -->
+            <button name="button_approve" position="after">
+                <button
+                    name="action_open_reject_wizard"
+                    string="Rechazar"
+                    type="object"
+                    class="btn-danger"
+                    invisible="state not in ['to approve', 'approved'] or not user_can_approve"
+                />
+                <button
+                    name="button_release"
+                    type="object"
+                    invisible="state != 'approved'"
+                    string="Confirmar Orden"
+                    class="oe_highlight"
+                />
+            </button>
+
+            <!-- 5b. Avisos de estado, como en ventas -->
+            <xpath expr="//sheet/div[@name='button_box']" position="before">
+                <widget name="web_ribbon" title="Aprobado" bg_color="text-bg-success"
+                        invisible="state != 'approved'"/>
+                <div class="alert alert-info" role="alert"
+                     invisible="state not in ['draft', 'sent'] or not approval_required">
+                    Esta orden requiere aprobación: use "Enviar a aprobación".
+                </div>
+                <div class="alert alert-warning" role="alert" invisible="state != 'to approve'">
+                    Orden enviada a aprobación: pendiente de que la apruebe un aprobador.
+                </div>
+                <div class="alert alert-success" role="alert" invisible="state != 'approved'">
+                    Orden aprobada: ya puede confirmarla con "Confirmar Orden".
+                </div>
+            </xpath>
+
+            <!-- 6. Campos en solo lectura cuando la orden está bloqueada (incluye rejected) -->
+            <field name="origin" position="attributes">
+                <attribute name="readonly">state in ['purchase', 'done', 'cancel', 'approved', 'rejected']</attribute>
+            </field>
+            <field name="date_order" position="attributes">
+                <attribute name="readonly">state in ['purchase', 'done', 'cancel', 'approved', 'rejected']</attribute>
+            </field>
+            <field name="partner_id" position="attributes">
+                <attribute name="readonly">state in ['purchase', 'done', 'cancel', 'approved', 'rejected']</attribute>
+            </field>
+            <field name="dest_address_id" position="attributes">
+                <attribute name="readonly">state in ['purchase', 'done', 'cancel', 'approved', 'rejected']</attribute>
+            </field>
+            <field name="currency_id" position="attributes">
+                <attribute name="readonly">state in ['purchase', 'done', 'cancel', 'approved', 'rejected']</attribute>
+            </field>
+            <field name="order_line" position="attributes">
+                <attribute name="readonly">state in ['done', 'cancel', 'approved', 'rejected']</attribute>
+            </field>
+            <field name="company_id" position="attributes">
+                <attribute name="readonly">state in ['purchase', 'done', 'cancel', 'approved', 'rejected']</attribute>
+            </field>
+            <field name="picking_type_id" position="attributes">
+                <attribute name="readonly">state in ['purchase', 'done', 'cancel', 'approved', 'rejected']</attribute>
+            </field>
+
+            <!-- 7. Consolidar campos de aprobación en pestaña "Otra información"
+                     (NO se añaden junto a user_id; solo aquí). -->
+            <page name="purchase_delivery_invoice" position="inside">
+                <separator string="Aprobación"/>
+                <group>
+                    <field name="requested_by" readonly="1"/>
+                    <field name="approved_by" readonly="1"/>
+                </group>
+            </page>
+
+            <!-- 9. Nueva pestaña "Histórico" al final del notebook -->
+            <notebook position="inside">
+                <page name="po_history" string="Histórico">
+                    <field name="log_ids" readonly="1">
+                        <list
+                            create="0"
+                            delete="0"
+                        >
+                            <field name="date" string="Fecha"/>
+                            <field name="user_id" string="Usuario"/>
+                            <field name="action" string="Acción" widget="badge"/>
+                            <field name="notes" string="Motivo / Notas"/>
+                        </list>
+                    </field>
+                </page>
+            </notebook>
+
+        </field>
+    </record>
+
+    <!-- ================================================================
+         BÚSQUEDA / FILTROS
+    ================================================================ -->
+    <record id="view_purchase_order_filter" model="ir.ui.view">
+        <field name="name">request.quotation.select - purchase_order_approved</field>
+        <field name="model">purchase.order</field>
+        <field name="inherit_id" ref="purchase.view_purchase_order_filter"/>
+        <field name="arch" type="xml">
+            <filter name="to_approve" position="attributes">
+                <attribute name="invisible">0</attribute>
+                <attribute name="string">Por Aprobar</attribute>
+            </filter>
+            <filter name="to_approve" position="after">
+                <filter
+                    name="purchase_order_approved"
+                    string="Aprobadas (pendiente liberar)"
+                    domain="[('state', '=', 'approved')]"
+                />
+                <filter
+                    name="purchase_order_rejected"
+                    string="Rechazadas"
+                    domain="[('state', '=', 'rejected')]"
+                />
+            </filter>
+        </field>
+    </record>
+
+    <!-- ================================================================
+         ACCIÓN: ajustar dominio para incluir estado approved
+    ================================================================ -->
+    <record id="purchase.purchase_form_action" model="ir.actions.act_window">
+        <field name="domain">[('state','in',('approved', 'purchase', 'done'))]</field>
+    </record>
+</odoo>

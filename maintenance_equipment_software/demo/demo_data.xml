@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <!-- Demo Data for Software Management -->
+    
+    <!-- Demo Software -->
+    <record id="demo_software_windows_10" model="maintenance.equipment.software">
+        <field name="name">Microsoft Windows 10 Pro</field>
+        <field name="version">21H2</field>
+        <field name="vendor">Microsoft Corporation</field>
+        <field name="category_id" ref="software_category_os"/>
+        <field name="license_type">volume</field>
+        <field name="total_licenses">50</field>
+        <field name="cost">15000.00</field>
+        <field name="date" eval="(datetime.date.today() - datetime.timedelta(days=365))"/>
+        <field name="expiry_date" eval="(datetime.date.today() + datetime.timedelta(days=1095))"/>
+        <field name="state">active</field>
+        <field name="description">Operating system for desktop computers</field>
+    </record>
+    
+    <record id="demo_software_office_365" model="maintenance.equipment.software">
+        <field name="name">Microsoft Office 365</field>
+        <field name="version">2023</field>
+        <field name="vendor">Microsoft Corporation</field>
+        <field name="category_id" ref="software_category_office"/>
+        <field name="license_type">subscription</field>
+        <field name="total_licenses">25</field>
+        <field name="cost">7500.00</field>
+        <field name="date" eval="(datetime.date.today() - datetime.timedelta(days=180))"/>
+        <field name="expiry_date" eval="(datetime.date.today() + datetime.timedelta(days=185))"/>
+        <field name="state">active</field>
+        <field name="description">Productivity suite including Word, Excel, PowerPoint</field>
+    </record>
+    
+    <record id="demo_software_autocad" model="maintenance.equipment.software">
+        <field name="name">AutoCAD</field>
+        <field name="version">2024</field>
+        <field name="vendor">Autodesk Inc.</field>
+        <field name="category_id" ref="software_category_design"/>
+        <field name="license_type">perpetual</field>
+        <field name="total_licenses">5</field>
+        <field name="cost">25000.00</field>
+        <field name="date" eval="(datetime.date.today() - datetime.timedelta(days=90))"/>
+        <field name="state">active</field>
+        <field name="description">Computer-aided design software</field>
+    </record>
+    
+    <record id="demo_software_chrome" model="maintenance.equipment.software">
+        <field name="name">Google Chrome</field>
+        <field name="version">119.0</field>
+        <field name="vendor">Google LLC</field>
+        <field name="category_id" ref="software_category_browser"/>
+        <field name="license_type">free</field>
+        <field name="total_licenses">1000</field>
+        <field name="cost">0.00</field>
+        <field name="state">active</field>
+        <field name="description">Web browser</field>
+    </record>
+    
+    <!-- Demo Licenses -->
+    <record id="demo_license_windows_1" model="maintenance.software.license">
+        <field name="software_id" ref="demo_software_windows_10"/>
+        <field name="license_key">ABCD-1234-EFGH-5678-IJKL</field>
+        <field name="state">available</field>
+        <field name="max_installations">1</field>
+        <field name="purchase_date" eval="(datetime.date.today() - datetime.timedelta(days=365))"/>
+        <field name="expiry_date" eval="(datetime.date.today() + datetime.timedelta(days=1095))"/>
+    </record>
+    
+    <record id="demo_license_windows_2" model="maintenance.software.license">
+        <field name="software_id" ref="demo_software_windows_10"/>
+        <field name="license_key">MNOP-9876-QRST-5432-UVWX</field>
+        <field name="state">available</field>
+        <field name="max_installations">1</field>
+        <field name="purchase_date" eval="(datetime.date.today() - datetime.timedelta(days=365))"/>
+        <field name="expiry_date" eval="(datetime.date.today() + datetime.timedelta(days=1095))"/>
+    </record>
+    
+    <record id="demo_license_office_1" model="maintenance.software.license">
+        <field name="software_id" ref="demo_software_office_365"/>
+        <field name="license_key">OFF365-DEMO-1234-ABCD-EFGH</field>
+        <field name="state">available</field>
+        <field name="max_installations">1</field>
+        <field name="purchase_date" eval="(datetime.date.today() - datetime.timedelta(days=180))"/>
+        <field name="expiry_date" eval="(datetime.date.today() + datetime.timedelta(days=185))"/>
+    </record>
+    
+    <record id="demo_license_autocad_1" model="maintenance.software.license">
+        <field name="software_id" ref="demo_software_autocad"/>
+        <field name="license_key">ACAD2024-DEMO-FULL-LICENSE-KEY</field>
+        <field name="activation_key">ACTIVATION-KEY-12345</field>
+        <field name="state">available</field>
+        <field name="max_installations">1</field>
+        <field name="purchase_date" eval="(datetime.date.today() - datetime.timedelta(days=90))"/>
+        <field name="cost">5000.00</field>
+    </record>
+    
+    <!-- Demo Software Assignments (if demo equipment exists) -->
+    <!-- Note: These would only work if there are existing maintenance.equipment records -->
+    
+</odoo>

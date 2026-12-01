@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<templates id="template" xml:space="preserve">
+
+    <!-- Muestra el código interno (default_code) resaltado bajo el nombre del producto.
+         En Odoo 19 la ProductCard recibe el producto completo por prop, por lo que el
+         código se lee directamente de props.product (ProductsWidget ya no existe;
+         la lista de productos está embebida en product_screen). -->
+    <t t-name="pos_product_display_default_code.ProductCard" t-inherit="point_of_sale.ProductCard" t-inherit-mode="extension">
+        <xpath expr="//div[hasclass('product-name')]" position="after">
+            <span t-if="pos.config.display_default_code and props.product.default_code"
+                  class="product-default-code-tag"
+                  t-out="props.product.default_code" />
+        </xpath>
+    </t>
+
+</templates>

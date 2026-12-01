@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Employee Equipment Software Report Views -->
+    <record id="employee_equipment_software_report_view_tree" model="ir.ui.view">
+        <field name="name">employee.equipment.software.report.view.tree</field>
+        <field name="model">employee.equipment.software.report</field>
+        <field name="arch" type="xml">
+            <list string="Employee Equipment Software Report" create="false" edit="false" delete="false">
+                <field name="employee_name"/>
+                <field name="department_name"/>
+                <field name="equipment_name"/>
+                <field name="software_name"/>
+                <field name="software_version"/>
+                <field name="license_type"/>
+                <field name="installation_date"/>
+                <field name="license_status"/>
+                <field name="is_active_assignment"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="employee_equipment_software_report_view_form" model="ir.ui.view">
+        <field name="name">employee.equipment.software.report.view.form</field>
+        <field name="model">employee.equipment.software.report</field>
+        <field name="arch" type="xml">
+            <form string="Employee Equipment Software Report" create="false" edit="false" delete="false">
+                <sheet>
+                    <group>
+                        <group string="Employee Information">
+                            <field name="employee_name"/>
+                            <field name="department_name"/>
+                            <field name="job_title"/>
+                        </group>
+                        <group string="Equipment Information">
+                            <field name="equipment_name"/>
+                            <field name="equipment_category"/>
+                            <field name="equipment_location"/>
+                        </group>
+                    </group>
+                    <group>
+                        <group string="Software Information">
+                            <field name="software_name"/>
+                            <field name="software_version"/>
+                            <field name="software_category"/>
+                            <field name="license_type"/>
+                        </group>
+                        <group string="Assignment Details">
+                            <field name="installation_date"/>
+                            <field name="uninstallation_date"/>
+                            <field name="installation_state"/>
+                            <field name="license_status"/>
+                        </group>
+                    </group>
+                    <group>
+                        <group string="Status Information">
+                            <field name="is_active_assignment"/>
+                            <field name="days_since_installation"/>
+                            <field name="software_state"/>
+                        </group>
+                        <group string="License Information">
+                            <field name="license_expiry"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="employee_equipment_software_report_view_search" model="ir.ui.view">
+        <field name="name">employee.equipment.software.report.view.search</field>
+        <field name="model">employee.equipment.software.report</field>
+        <field name="arch" type="xml">
+            <search string="Employee Equipment Software Report">
+                <field name="employee_name"/>
+                <field name="department_name"/>
+                <field name="equipment_name"/>
+                <field name="software_name"/>
+                <separator/>
+                <filter name="active_assignments" string="Active Assignments" domain="[('is_active_assignment', '=', True)]"/>
+                <filter name="expired_licenses" string="Expired Licenses" domain="[('license_status', '=', 'expired')]"/>
+                <filter name="expiring_soon" string="Expiring Soon" domain="[('license_status', '=', 'expiring_soon')]"/>
+                <separator/>
+                <filter name="installed" string="Installed" domain="[('installation_state', '=', 'installed')]"/>
+                <filter name="pending" string="Pending Installation" domain="[('installation_state', '=', 'pending')]"/>
+                <group>
+                    <filter name="group_employee" string="Employee" context="{'group_by': 'employee_name'}"/>
+                    <filter name="group_department" string="Department" context="{'group_by': 'department_name'}"/>
+                    <filter name="group_equipment" string="Equipment" context="{'group_by': 'equipment_name'}"/>
+                    <filter name="group_software" string="Software" context="{'group_by': 'software_name'}"/>
+                    <filter name="group_software_category" string="Software Category" context="{'group_by': 'software_category'}"/>
+                    <filter name="group_license_type" string="License Type" context="{'group_by': 'license_type'}"/>
+                    <filter name="group_license_status" string="License Status" context="{'group_by': 'license_status'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="employee_equipment_software_report_view_graph" model="ir.ui.view">
+        <field name="name">employee.equipment.software.report.view.graph</field>
+        <field name="model">employee.equipment.software.report</field>
+        <field name="arch" type="xml">
+            <graph string="Employee Equipment Software Analysis" type="bar">
+                <field name="department_name" type="row"/>
+                <field name="software_category" type="col"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="employee_equipment_software_report_view_pivot" model="ir.ui.view">
+        <field name="name">employee.equipment.software.report.view.pivot</field>
+        <field name="model">employee.equipment.software.report</field>
+        <field name="arch" type="xml">
+            <pivot string="Employee Equipment Software Pivot">
+                <field name="department_name" type="row"/>
+                <field name="software_category" type="col"/>
+                <field name="employee_id" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <!-- Actions -->
+    <record id="action_employee_equipment_software_report" model="ir.actions.act_window">
+        <field name="name">Employee Equipment Software Report</field>
+        <field name="res_model">employee.equipment.software.report</field>
+        <field name="view_mode">list,form,graph,pivot</field>
+        <field name="context">{'search_default_active_assignments': 1, 'search_default_group_department': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                No data to display
+            </p>
+            <p>
+                This report shows which software is installed on each employee's equipment.
+                It helps track software license usage and compliance across the organization.
+            </p>
+        </field>
+    </record>
+
+    <!-- Menu -->
+    <menuitem
+        id="menu_employee_equipment_software_report"
+        name="Employee Software Report"
+        parent="maintenance.menu_maintenance_title"
+        action="action_employee_equipment_software_report"
+        groups="maintenance.group_equipment_manager"
+        sequence="20"/>
+</odoo>

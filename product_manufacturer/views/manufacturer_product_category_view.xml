@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Vista lista -->
+    <record id="manufacturer_product_category_tree_view" model="ir.ui.view">
+        <field name="name">manufacturer.product.category.tree</field>
+        <field name="model">manufacturer.product.category</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name" />
+                <field name="parent_id" />
+                <field name="partner_id" string="Fabricante" />
+                <field name="company_id" groups="base.group_multi_company" />
+            </list>
+        </field>
+    </record>
+
+    <!-- Vista formulario -->
+    <record id="manufacturer_product_category_form_view" model="ir.ui.view">
+        <field name="name">manufacturer.product.category.form</field>
+        <field name="model">manufacturer.product.category</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="name" />
+                        <field name="parent_id"
+                            options="{'no_create': True, 'no_create_edit': True}" />
+                        <!-- Solo contactos con etiqueta Fabricante, no permite crear -->
+                        <field name="partner_id" string="Fabricante"
+                            options="{'no_create': True, 'no_create_edit': True}" />
+                        <field name="company_id" groups="base.group_multi_company" />
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Acción -->
+    <record id="manufacturer_product_category_action" model="ir.actions.act_window">
+        <field name="name">Categorías de Fabricante</field>
+        <field name="res_model">manufacturer.product.category</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- Menú en Inventario > Configuración > Productos, debajo de Categorías -->
+    <menuitem
+        id="menu_manufacturer_product_category"
+        name="Categorías de Fabricante"
+        action="manufacturer_product_category_action"
+        parent="stock.menu_stock_config_settings"
+        sequence="16"
+    />
+</odoo>

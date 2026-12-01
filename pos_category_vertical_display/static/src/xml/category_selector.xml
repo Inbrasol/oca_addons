@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!-- Copyright 2025 (APSL-Nagarro) - Antoni Marroig
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<templates xml:space="preserve">
+    <t
+        t-name="pos_category_vertical_display.CategorySelector"
+        t-inherit="point_of_sale.CategorySelector"
+        t-inherit-mode="extension"
+    >
+        <xpath expr="//div[1]" position="replace">
+            <div
+                class="pos-vertical-categories-grid d-grid gap-1 gap-lg-2 p-2"
+                t-att-class="{'o_with_image': this.pos.config.show_category_images}"
+            >
+                <t
+                    t-foreach="this.getCategoriesAndSub()"
+                    t-as="category"
+                    t-key="category.id"
+                >
+                    <button
+                        t-on-click="() => this.pos.setSelectedCategory(category.id)"
+                        t-attf-class="o_colorlist_item_color_{{category.color or 'none'}}"
+                        t-att-class="{'o_current_path': this.isAncestorOrSelected(category)}"
+                        t-att-title="category.name"
+                        class="category-button btn btn-light pos-vertical-category"
+                    >
+                        <img
+                            t-if="showCategoryImg(category)"
+                            class="pos-vertical-category-img rounded"
+                            t-att-src="category.imgSrc"
+                            alt="Category"
+                        />
+                        <span
+                            t-if="category.name"
+                            class="pos-vertical-category-name"
+                            t-esc="category.name"
+                        />
+                    </button>
+                </t>
+            </div>
+        </xpath>
+    </t>
+</templates>

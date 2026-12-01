@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Software Category Views -->
+    <record id="view_maintenance_software_category_list" model="ir.ui.view">
+        <field name="name">maintenance.software.category.list</field>
+        <field name="model">maintenance.software.category</field>
+        <field name="arch" type="xml">
+            <list string="Software Categories">
+                <field name="name"/>
+                <field name="description"/>
+                <field name="software_count"/>
+                <field name="active"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_maintenance_software_category_form" model="ir.ui.view">
+        <field name="name">maintenance.software.category.form</field>
+        <field name="model">maintenance.software.category</field>
+        <field name="arch" type="xml">
+            <form string="Software Category">
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_software"
+                                type="object"
+                                class="oe_stat_button"
+                                icon="fa-desktop">
+                            <field string="Software" name="software_count" widget="statinfo"/>
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" placeholder="Category Name"/>
+                        </h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="active"/>
+                            <field name="color" widget="color"/>
+                        </group>
+                    </group>
+                    <group string="Description">
+                        <field name="description" nolabel="1"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_maintenance_software_category_kanban" model="ir.ui.view">
+        <field name="name">maintenance.software.category.kanban</field>
+        <field name="model">maintenance.software.category</field>
+        <field name="arch" type="xml">
+            <kanban>
+                <field name="name"/>
+                <field name="description"/>
+                <field name="software_count"/>
+                <field name="color"/>
+                <templates>
+                    <t t-name="kanban-box">
+                        <div t-attf-class="oe_kanban_color_#{kanban_getcolor(record.color.raw_value)} oe_kanban_card oe_kanban_global_click">
+                            <div class="oe_kanban_content">
+                                <div class="o_kanban_record_top">
+                                    <div class="o_kanban_record_headings">
+                                        <strong class="o_kanban_record_title">
+                                            <field name="name"/>
+                                        </strong>
+                                    </div>
+                                    <span class="badge badge-pill">
+                                        <field name="software_count"/> Software
+                                    </span>
+                                </div>
+                                <div class="o_kanban_record_body">
+                                    <field name="description"/>
+                                </div>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <!-- Actions -->
+    <record id="action_maintenance_software_category" model="ir.actions.act_window">
+        <field name="name">Software Categories</field>
+        <field name="res_model">maintenance.software.category</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Create a software category
+            </p>
+            <p>
+                Categories help organize your software inventory by grouping similar applications together.
+            </p>
+        </field>
+    </record>
+
+    <!-- Menu -->
+    <menuitem
+        id="menu_maintenance_software_category"
+        name="Software Categories"
+        parent="maintenance.menu_maintenance_title"
+        action="action_maintenance_software_category"
+        groups="maintenance.group_equipment_manager"
+        sequence="15"/>
+</odoo>

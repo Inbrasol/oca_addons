@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright 2017-2018 ACSONE SA/NV
+     License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <record model="ir.ui.view" id="res_partner_client_profile_form_view">
+        <field name="name">
+            res.partner.client.profile.form (in partner_company_type)
+        </field>
+        <field name="model">res.partner.client.profile</field>
+        <field name="arch" type="xml">
+            <form string="Perfiles de Cliente">
+                <group col="4">
+                    <field name="name" />
+                    <field name="shortcut" />
+                </group>
+            </form>
+        </field>
+    </record>
+    <record model="ir.ui.view" id="res_partner_client_profile_search_view">
+        <field name="name">
+            res.partner.client.profile.search (in partner_company_type)
+        </field>
+        <field name="model">res.partner.client.profile</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name" />
+            </search>
+        </field>
+    </record>
+    <record model="ir.ui.view" id="res_partner_client_profile_tree_view">
+        <field name="name">
+            res.partner.client.profile.tree (in partner_company_type)
+        </field>
+        <field name="model">res.partner.client.profile</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name" string="Nombre" />
+                <field name="shortcut" string="Abreviatura" />
+            </list>
+        </field>
+    </record>
+    <record model="ir.actions.act_window" id="res_partner_client_profile_act_window">
+        <field name="name">Perfiles de Cliente</field>
+        <field name="res_model">res.partner.client.profile</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[]</field>
+        <field name="context">{}</field>
+    </record>
+    <menuitem
+        action="res_partner_client_profile_act_window"
+        id="menu_partner_client_profile"
+        name="Perfiles de Cliente"
+        parent="contacts.res_partner_menu_config"
+        sequence="13"
+    />
+</odoo>

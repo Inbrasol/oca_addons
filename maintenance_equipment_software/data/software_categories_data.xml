@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <!-- Software Categories Data -->
+    <record id="software_category_os" model="maintenance.software.category">
+        <field name="name">Operating System</field>
+        <field name="description">System software that manages computer hardware and software resources</field>
+    </record>
+    
+    <record id="software_category_office" model="maintenance.software.category">
+        <field name="name">Office Suite</field>
+        <field name="description">Collection of office applications for productivity</field>
+    </record>
+    
+    <record id="software_category_antivirus" model="maintenance.software.category">
+        <field name="name">Antivirus</field>
+        <field name="description">Software designed to detect and destroy computer viruses</field>
+    </record>
+    
+    <record id="software_category_development" model="maintenance.software.category">
+        <field name="name">Development Tools</field>
+        <field name="description">Software development environments and tools</field>
+    </record>
+    
+    <record id="software_category_design" model="maintenance.software.category">
+        <field name="name">Design Software</field>
+        <field name="description">Graphic design and multimedia software</field>
+    </record>
+    
+    <record id="software_category_database" model="maintenance.software.category">
+        <field name="name">Database</field>
+        <field name="description">Database management systems</field>
+    </record>
+    
+    <record id="software_category_browser" model="maintenance.software.category">
+        <field name="name">Web Browser</field>
+        <field name="description">Software for accessing the World Wide Web</field>
+    </record>
+    
+    <record id="software_category_security" model="maintenance.software.category">
+        <field name="name">Security Software</field>
+        <field name="description">Software for computer and network security</field>
+    </record>
+</odoo>

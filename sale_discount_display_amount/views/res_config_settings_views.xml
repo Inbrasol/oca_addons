@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record
+        id="res_config_settings_view_form_report_total_without_discount"
+        model="ir.ui.view"
+    >
+        <field
+            name="name"
+        >res.config.settings.view.form.report.total.without.discount</field>
+        <field name="model">res.config.settings</field>
+        <field name="priority" eval="10" />
+        <field name="inherit_id" ref="sale.res_config_settings_view_form" />
+        <field name="arch" type="xml">
+            <setting id="proforma_configuration" position="after">
+                <!-- Mostrar el descuento con impuestos -->
+                <setting id="display_discount_with_tax_setting">
+                    <field name="display_discount_with_tax" />
+                    <label for="display_discount_with_tax" />
+                    <div class="text-muted">
+                        DESACTIVADO = Muestra el descuento sin impuestos<br/>
+                        ACTIVADO = Muestra el descuento con impuestos
+                    </div>
+                </setting>
+                <setting
+                    id="report_total_without_discount"
+                    help='Mostrar "Total Sin Descuento" en el informe'
+                >
+                    <field name="report_total_without_discount" />
+                </setting>
+            </setting>
+        </field>
+    </record>
+</odoo>

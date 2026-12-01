@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Pestaña en la ficha del producto: precios por unidad de medida
+         (items de lista de precios con UdM). Editable aquí: es el mismo origen
+         que usa el Punto de Venta. -->
+    <record id="view_product_template_form_uom_pricelist" model="ir.ui.view">
+        <field name="name">product.template.form.uom.pricelist</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page string="Precios por UdM" name="uom_pricelist"
+                      groups="product.group_product_pricelist">
+                    <field name="uom_pricelist_item_ids"
+                           context="{'default_applied_on': '1_product',
+                                     'default_compute_price': 'fixed'}">
+                        <list editable="bottom">
+                            <field name="pricelist_id" required="1"/>
+                            <field name="product_uom_id"
+                                   options="{'no_create': True}"
+                                   required="1"/>
+                            <field name="min_quantity"/>
+                            <field name="fixed_price"/>
+                            <field name="currency_id" column_invisible="1"/>
+                        </list>
+                    </field>
+                    <p class="text-muted">
+                        Cada línea es un precio para una unidad de medida concreta
+                        (Docena, Caja, ...). En el Punto de Venta aparece como
+                        "precio por unidad de medida" en el selector de la línea.
+                        También puedes cargarlos masivamente desde
+                        <b>Tarifa por cantidad</b> (columna UDM del Excel) o con
+                        <b>Reglas por fórmula</b>.
+                    </p>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <!-- Hide add to cart button and prices from product snippet templates if not
+        website_show_price -->
+    <!-- Note: Dynamic filter templates from Odoo 18 have been removed in Odoo 19.
+         The main functionality is preserved through the other template overrides. -->
+
+    <!-- Hide price in dynamic product snippets (cards on homepage) -->
+    <template id="price_dynamic_filter_hide_price" inherit_id="website_sale.price_dynamic_filter_template_product_product">
+        <xpath expr="//t[1]" position="attributes">
+            <attribute name="t-if">
+                not data.get('prevent_zero_price_sale') and not data.get('is_sample') and website and website.website_show_price and not data.get('website_hide_price')
+            </attribute>
+        </xpath>
+    </template>
+
+    <!-- Hide add to cart button in dynamic product snippets -->
+    <template id="dynamic_snippet_add_to_cart_hide_price" inherit_id="website_sale.dynamic_filter_template_product_product_products_item">
+        <xpath expr="//button[hasclass('js_add_cart')]" position="attributes">
+            <attribute name="t-if">
+                product._website_show_quick_add() and website.website_show_price and not record.website_hide_price
+            </attribute>
+        </xpath>
+    </template>
+
+</odoo>

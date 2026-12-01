@@ -1,0 +1,42 @@
+<?xml version="1.0" ?>
+<odoo>
+    <record id="view_order_form" model="ir.ui.view">
+        <field name="inherit_id" ref="sale.view_order_form" />
+        <field name="model">sale.order</field>
+        <field name="arch" type="xml">
+            <xpath
+                expr="//field[@name='order_line']//list//field[@name='discount']"
+                position="after"
+            >
+                <field name="price_subtotal_no_discount" optional="hide" />
+                <field name="price_total_no_discount" optional="hide" />
+            </xpath>
+        </field>
+    </record>
+    <record id="sale_order_view_form_display_discount" model="ir.ui.view">
+        <field name="inherit_id" ref="sale.view_order_form" />
+        <field name="model">sale.order</field>
+        <field name="priority">99</field>
+        <field name="arch" type="xml">
+            <data>
+                <!-- Same totals column as Odoo's totals, on top (before the
+                     SUNAT bases): label | amount grid aligned to the right. -->
+                <xpath expr="//group[@name='sale_total']" position="attributes">
+                    <attribute name="class" add="o_sale_totals_aligned" separator=" " />
+                </xpath>
+                <xpath expr="//group[@name='sale_total']/*[1]" position="before">
+                    <div class="o_sale_totals_grid o_sale_discount_amounts" name="sale_discount_total">
+                        <label for="price_subtotal_no_discount" invisible="display_discount_with_tax" />
+                        <field name="price_subtotal_no_discount" nolabel="1" invisible="display_discount_with_tax" />
+                        <label for="discount_subtotal" invisible="display_discount_with_tax" />
+                        <field name="discount_subtotal" nolabel="1" invisible="display_discount_with_tax" />
+                        <label for="price_total_no_discount" invisible="not display_discount_with_tax" />
+                        <field name="price_total_no_discount" nolabel="1" invisible="not display_discount_with_tax" />
+                        <label for="discount_total" invisible="not display_discount_with_tax" />
+                        <field name="discount_total" nolabel="1" invisible="not display_discount_with_tax" />
+                    </div>
+                </xpath>
+            </data>
+        </field>
+    </record>
+</odoo>

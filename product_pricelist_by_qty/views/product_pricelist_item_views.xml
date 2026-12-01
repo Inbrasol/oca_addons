@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- El formulario nativo del item no conoce la unidad de medida que añade
+         este módulo: sin esto, al abrir una regla desde cualquier sitio (menú,
+         lista de precios en modo avanzado) no se ve ni se puede editar la UdM
+         del precio. -->
+    <record id="product_pricelist_item_form_view_uom" model="ir.ui.view">
+        <field name="name">product.pricelist.item.form.uom</field>
+        <field name="model">product.pricelist.item</field>
+        <field name="inherit_id" ref="product.product_pricelist_item_form_view"/>
+        <field name="arch" type="xml">
+            <field name="min_quantity" position="after">
+                <field name="product_uom_id" options="{'no_create': True}"/>
+            </field>
+        </field>
+    </record>
+
+    <!-- ============ ITEMS (REGLAS) DE LA LISTA DE PRECIOS ============
+         Vista transversal de todos los items de todas las listas de precios,
+         con su origen (tarifa por cantidad, regla por fórmula o manual), para
+         poder revisarlos y eliminarlos sin entrar lista por lista. -->
+    <record id="view_pricelist_item_tree_qty" model="ir.ui.view">
+        <field name="name">product.pricelist.item.tree.qty</field>
+        <field name="model">product.pricelist.item</field>
+        <field name="arch" type="xml">
+            <list string="Reglas de lista de precios" create="0" multi_edit="1">
+                <!-- Sin 'groups': product_tmpl_id/product_id llevan
+                     check_company=True y su dominio necesita company_id
+                     presente en la vista para cualquier usuario. -->
+                <field name="company_id" column_invisible="1"/>
+                <field name="pricelist_id"/>
+                <field name="name" string="Aplicado a"/>
+                <field name="applied_on" optional="hide"/>
+                <field name="product_tmpl_id" optional="hide"/>
+                <field name="product_id" optional="hide"
+                       groups="product.group_product_variant"/>
+                <field name="categ_id" optional="hide"/>
+                <field name="min_quantity"/>
+                <field name="product_uom_id" options="{'no_create': True}"
+                       optional="show"/>
+                <field name="compute_price" optional="hide"/>
+                <field name="price" string="Precio"/>
+                <field name="date_start" optional="hide"/>
+                <field name="date_end" optional="hide"/>
+                <field name="qty_plan_id" optional="show"/>
+                <field name="qty_rule_id" optional="hide"/>
+                <field name="company_id" string="Compañía"
+                       groups="base.group_multi_company" optional="hide"/>
+                <field name="currency_id" column_invisible="1"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_pricelist_item_search_qty" model="ir.ui.view">
+        <field name="name">product.pricelist.item.search.qty</field>
+        <field name="model">product.pricelist.item</field>
+        <field name="arch" type="xml">
+            <search string="Buscar reglas de precio">
+                <field name="pricelist_id"/>
+                <field name="product_tmpl_id"/>
+                <field name="product_id" groups="product.group_product_variant"/>
+                <field name="categ_id"/>
+                <field name="qty_plan_id"/>
+                <field name="qty_rule_id"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+                <filter string="Generadas por una tarifa" name="f_from_plan"
+                        domain="[('qty_plan_id', '!=', False)]"/>
+                <filter string="Generadas por una regla" name="f_from_rule"
+                        domain="[('qty_rule_id', '!=', False)]"/>
+                <filter string="Creadas a mano" name="f_manual"
+                        domain="[('qty_plan_id', '=', False), ('qty_rule_id', '=', False)]"/>
+                <separator/>
+                <filter string="Por producto" name="f_product"
+                        domain="[('applied_on', '=', '1_product')]"/>
+                <filter string="Por variante" name="f_variant"
+                        domain="[('applied_on', '=', '0_product_variant')]"
+                        groups="product.group_product_variant"/>
+                <filter string="Por categoría" name="f_categ"
+                        domain="[('applied_on', '=', '2_product_category')]"/>
+                <separator/>
+                <filter string="Lista de precios activa" name="f_active_pricelist"
+                        domain="[('pricelist_id.active', '=', True)]"/>
+                <group>
+                    <filter string="Lista de precios" name="g_pricelist"
+                            context="{'group_by': 'pricelist_id'}"/>
+                    <filter string="Tarifa por cantidad" name="g_plan"
+                            context="{'group_by': 'qty_plan_id'}"/>
+                    <filter string="Regla por fórmula" name="g_rule"
+                            context="{'group_by': 'qty_rule_id'}"/>
+                    <filter string="Aplicado a" name="g_applied_on"
+                            context="{'group_by': 'applied_on'}"/>
+                    <filter string="Producto" name="g_product"
+                            context="{'group_by': 'product_tmpl_id'}"/>
+                    <filter string="Cantidad mínima" name="g_min_qty"
+                            context="{'group_by': 'min_quantity'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_pricelist_item_all" model="ir.actions.act_window">
+        <field name="name">Reglas de lista de precios</field>
+        <field name="res_model">product.pricelist.item</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_pricelist_item_search_qty"/>
+        <field name="context">{'search_default_g_pricelist': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Aún no hay reglas de precio</p>
+            <p>Aquí ves todas las reglas (items) de todas las listas de precios,
+               vengan de una <b>Tarifa por cantidad</b>, de una <b>Regla por
+               fórmula</b> o creadas a mano. Selecciona varias y usa
+               <b>Acciones &gt; Eliminar</b> para depurarlas.</p>
+        </field>
+    </record>
+
+    <!-- Vincular explícitamente el tree propio y el form nativo, para que el
+         tree de este menú no dependa de la prioridad de las vistas del core. -->
+    <record id="action_pricelist_item_all_tree" model="ir.actions.act_window.view">
+        <field name="sequence">10</field>
+        <field name="view_mode">list</field>
+        <field name="view_id" ref="view_pricelist_item_tree_qty"/>
+        <field name="act_window_id" ref="action_pricelist_item_all"/>
+    </record>
+
+    <record id="action_pricelist_item_all_form" model="ir.actions.act_window.view">
+        <field name="sequence">20</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="product.product_pricelist_item_form_view"/>
+        <field name="act_window_id" ref="action_pricelist_item_all"/>
+    </record>
+
+    <!-- Justo debajo de 'Listas de precios' (sale.menu_product_pricelist_main,
+         secuencia 30) dentro de Ventas > Productos. -->
+    <menuitem id="menu_pricelist_item_all"
+              name="Reglas de lista de precios"
+              parent="sale.product_menu_catalog"
+              action="action_pricelist_item_all"
+              groups="product.group_product_pricelist"
+              sequence="31"/>
+
+</odoo>

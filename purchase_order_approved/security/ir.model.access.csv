@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_purchase_order_log_user,purchase.order.log user,model_purchase_order_log,purchase.group_purchase_user,1,0,0,0
+access_purchase_order_log_manager,purchase.order.log manager,model_purchase_order_log,purchase.group_purchase_manager,1,1,1,1
+access_purchase_order_reject_wizard,purchase.order.reject.wizard,model_purchase_order_reject_wizard,purchase.group_purchase_user,1,1,1,1

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Groups for Software License Management -->
+    <record id="group_license_manager" model="res.groups">
+        <field name="name">License Manager</field>
+        <field name="comment">Can view and manage software license codes</field>
+        <field name="implied_ids" eval="[(4, ref('maintenance.group_equipment_manager'))]"/>
+    </record>
+    
+    <record id="group_software_user" model="res.groups">
+        <field name="name">Software User</field>
+        <field name="comment">Can view software assignments but not license codes</field>
+        <field name="implied_ids" eval="[(4, ref('maintenance.group_equipment_manager'))]"/>
+    </record>
+</odoo>

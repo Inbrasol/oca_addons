@@ -1,0 +1,13 @@
+# generado desde external_dependencies de los manifiestos
+a2wsgi>=1.10.6
+cachetools
+fastapi>=0.110.0
+odoo_test_helper
+openupgradelib
+parse-accept-language
+python-dateutil
+python-multipart
+requests
+ujson
+xlrd
+xlsxwriter

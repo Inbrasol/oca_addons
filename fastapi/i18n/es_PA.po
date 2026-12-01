@@ -1,0 +1,239 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* fastapi
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-04-08 00:00+0000\n"
+"PO-Revision-Date: 2026-04-08 00:00+0000\n"
+"Last-Translator: \n"
+"Language-Team: Spanish (Panama)\n"
+"Language: es_PA\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: fastapi
+#: model:ir.model,name:fastapi.model_fastapi_endpoint
+msgid "FastAPI Endpoint"
+msgstr "Punto de Acceso FastAPI"
+
+#. module: fastapi
+#: model:ir.model.fields,field_description:fastapi.field_fastapi_endpoint__name
+msgid "Name"
+msgstr "Nombre"
+
+#. module: fastapi
+#: model:ir.model.fields,help:fastapi.field_fastapi_endpoint__name
+msgid "The title of the API."
+msgstr "El título de la API."
+
+#. module: fastapi
+#: model:ir.model.fields,field_description:fastapi.field_fastapi_endpoint__description
+msgid "Description"
+msgstr "Descripción"
+
+#. module: fastapi
+#: model:ir.model.fields,help:fastapi.field_fastapi_endpoint__description
+msgid "A short description of the API. It can use Markdown"
+msgstr "Una descripción corta de la API. Puede usar Markdown"
+
+#. module: fastapi
+#: model:ir.model.fields,field_description:fastapi.field_fastapi_endpoint__root_path
+msgid "Root Path"
+msgstr "Ruta Raíz"
+
+#. module: fastapi
+#: model:ir.model.fields,field_description:fastapi.field_fastapi_endpoint__app
+msgid "App"
+msgstr "Aplicación"
+
+#. module: fastapi
+#: model:ir.model.fields,field_description:fastapi.field_fastapi_endpoint__user_id
+msgid "User"
+msgstr "Usuario"
+
+#. module: fastapi
+#: model:ir.model.fields,help:fastapi.field_fastapi_endpoint__user_id
+msgid "The user to use to execute the API calls."
+msgstr "El usuario a utilizar para ejecutar las llamadas de la API."
+
+#. module: fastapi
+#: model:ir.model.fields,field_description:fastapi.field_fastapi_endpoint__docs_url
+msgid "Docs URL"
+msgstr "URL de Documentación"
+
+#. module: fastapi
+#: model:ir.model.fields,field_description:fastapi.field_fastapi_endpoint__redoc_url
+msgid "Redoc URL"
+msgstr "URL de Redoc"
+
+#. module: fastapi
+#: model:ir.model.fields,field_description:fastapi.field_fastapi_endpoint__openapi_url
+msgid "OpenAPI URL"
+msgstr "URL de OpenAPI"
+
+#. module: fastapi
+#: model:ir.model.fields,field_description:fastapi.field_fastapi_endpoint__company_id
+msgid "Company"
+msgstr "Compañía"
+
+#. module: fastapi
+#: model:ir.model.fields,field_description:fastapi.field_fastapi_endpoint__save_http_session
+msgid "Save HTTP Session"
+msgstr "Guardar Sesión HTTP"
+
+#. module: fastapi
+#: model:ir.model.fields,help:fastapi.field_fastapi_endpoint__save_http_session
+msgid "Whether session should be saved into the session store. This is required if for example you use the Odoo's authentication mechanism. Oherwise chance are high that you don't need it and could turn off this behaviour. Additionaly turning off this option will prevent useless IO operation when storing and reading the session on the disk and prevent unexpecteed disk space consumption."
+msgstr "Si la sesión debe guardarse en el almacén de sesiones. Esto es necesario si, por ejemplo, utiliza el mecanismo de autenticación de Odoo. De lo contrario, es probable que no lo necesite y pueda desactivar este comportamiento. Además, desactivar esta opción evitará operaciones de E/S innecesarias al almacenar y leer la sesión en disco y evitará el consumo inesperado de espacio en disco."
+
+#. module: fastapi
+#: code:addons/fastapi/models/fastapi_endpoint.py:0
+#, python-format
+msgid "`%(name)s` uses a blacklisted root_path = `%(root_path)s`"
+msgstr "`%(name)s` usa un root_path en lista negra = `%(root_path)s`"
+
+#. module: fastapi
+#: model:ir.model.fields,field_description:fastapi.field_fastapi_endpoint__demo_auth_method
+msgid "Authenciation method"
+msgstr "Método de autenticación"
+
+#. module: fastapi
+#: model:ir.model.fields,selection:fastapi.field_fastapi_endpoint__demo_auth_method
+msgid "Api Key"
+msgstr "Clave de API"
+
+#. module: fastapi
+#: model:ir.model.fields,selection:fastapi.field_fastapi_endpoint__demo_auth_method
+msgid "HTTP Basic"
+msgstr "HTTP Básico"
+
+#. module: fastapi
+#: model:ir.model.fields,selection:fastapi.field_fastapi_endpoint__app
+msgid "Demo Endpoint"
+msgstr "Punto de Acceso de Demostración"
+
+#. module: fastapi
+#: code:addons/fastapi/models/fastapi_endpoint_demo.py:0
+#, python-format
+msgid "The authentication method is required for app %(app)s"
+msgstr "El método de autenticación es obligatorio para la aplicación %(app)s"
+
+#. module: fastapi
+#: model_terms:ir.ui.view,arch_db:fastapi.fastapi_endpoint_form_view
+msgid "Sync Registry"
+msgstr "Sincronizar Registro"
+
+#. module: fastapi
+#: model_terms:ir.ui.view,arch_db:fastapi.fastapi_endpoint_form_view
+msgid "Archived"
+msgstr "Archivado"
+
+#. module: fastapi
+#: model_terms:ir.ui.view,arch_db:fastapi.fastapi_endpoint_form_view
+msgid "Registry Sync Required"
+msgstr "Sincronización de Registro Requerida"
+
+#. module: fastapi
+#: model_terms:ir.ui.view,arch_db:fastapi.fastapi_endpoint_demo_form_view
+msgid "Configuration"
+msgstr "Configuración"
+
+#. module: fastapi
+#: model:ir.actions.server,name:fastapi.fastapi_endpoint_action_sync_registry
+msgid "Sync Registry"
+msgstr "Sincronizar Registro"
+
+#. module: fastapi
+#: model:ir.actions.act_window,name:fastapi.fastapi_endpoint_act_window
+msgid "FastAPI Endpoint"
+msgstr "Punto de Acceso FastAPI"
+
+#. module: fastapi
+#: model:ir.ui.menu,name:fastapi.fastapi_endpoint_menu
+msgid "FastAPI Endpoint"
+msgstr "Punto de Acceso FastAPI"
+
+#. module: fastapi
+#: model:ir.ui.menu,name:fastapi.menu_fastapi_root
+msgid "FastAPI"
+msgstr "FastAPI"
+
+#. module: fastapi
+#: model:ir.module.category,name:fastapi.module_category_fastapi
+msgid "FastAPI"
+msgstr "FastAPI"
+
+#. module: fastapi
+#: model:ir.module.category,description:fastapi.module_category_fastapi
+msgid "Helps you manage your Fastapi Endpoints"
+msgstr "Le ayuda a gestionar sus puntos de acceso FastAPI"
+
+#. module: fastapi
+#: model:res.groups,name:fastapi.group_fastapi_user
+msgid "FastAPI User"
+msgstr "Usuario de FastAPI"
+
+#. module: fastapi
+#: model:res.groups,name:fastapi.group_fastapi_manager
+msgid "FastAPI Administrator"
+msgstr "Administrador de FastAPI"
+
+#. module: fastapi
+#: model:res.groups,name:fastapi.group_fastapi_endpoint_runner
+msgid "FastAPI Endpoint Runner"
+msgstr "Ejecutor de Punto de Acceso FastAPI"
+
+#. module: fastapi
+#: model:ir.model.access,name:fastapi.fastapi_endpoint_access_view
+msgid "fastapi.endpoint view"
+msgstr "fastapi.endpoint vista"
+
+#. module: fastapi
+#: model:ir.model.access,name:fastapi.fastapi_endpoint_access_manage
+msgid "fastapi.endpoint manage"
+msgstr "fastapi.endpoint gestionar"
+
+#. module: fastapi
+#: model:ir.model.access,name:fastapi.res_user_fastapi_running_user
+msgid "Fastapi: Running user read users"
+msgstr "Fastapi: Usuario ejecutor lectura de usuarios"
+
+#. module: fastapi
+#: model:ir.rule,name:fastapi.res_user_fastapi_running_user_rule
+msgid "Fastapi: Running user rule"
+msgstr "Fastapi: Regla de usuario ejecutor"
+
+#. module: fastapi
+#: model:ir.model.access,name:fastapi.res_partner_fastapi_running_user
+msgid "Fastapi: Running user read partners"
+msgstr "Fastapi: Usuario ejecutor lectura de contactos"
+
+#. module: fastapi
+#: model:ir.model.access,name:fastapi.fastapi_endpoint_fastapi_running_user
+msgid "Fastapi: Running user read endpoints"
+msgstr "Fastapi: Usuario ejecutor lectura de endpoints"
+
+#. module: fastapi
+#: model:ir.model.fields,field_description:fastapi.field_fastapi_endpoint__active
+msgid "Active"
+msgstr "Activo"
+
+#. module: fastapi
+#: model:ir.model.fields,field_description:fastapi.field_fastapi_endpoint__registry_sync
+msgid "Registry Sync"
+msgstr "Sincronización de Registro"
+
+#. module: fastapi
+#: model_terms:ir.ui.view,arch_db:fastapi.fastapi_endpoint_search_view
+msgid "Archived"
+msgstr "Archivado"
+
+#. module: fastapi
+#: model_terms:ir.ui.view,arch_db:fastapi.fastapi_endpoint_search_view
+msgid "App"
+msgstr "Aplicación"

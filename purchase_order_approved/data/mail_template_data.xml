@@ -1,0 +1,215 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
+<!-- Plantillas de correo del flujo de aprobación de órdenes de compra.
+     Se renderizan desde PurchaseOrder._po_notify_event(). El bloque con la
+     ficha de la orden se repite en cada plantilla a propósito: así cada correo
+     es editable de forma independiente desde Ajustes > Técnico > Plantillas. -->
+<odoo>
+
+    <record id="mail_template_po_to_approve" model="mail.template">
+        <field name="name">Compras: Orden pendiente de aprobación</field>
+        <field name="model_id" ref="purchase.model_purchase_order"/>
+        <field name="subject">Aprobación pendiente: {{ object.name }} ({{ object.partner_id.name }})</field>
+        <field name="email_from">{{ object.company_id.email_formatted or user.email_formatted }}</field>
+        <field name="partner_to" eval="False"/>
+        <field name="description">Enviada a los aprobadores cuando una orden de compra queda en espera de aprobación</field>
+        <field name="auto_delete" eval="True"/>
+        <field name="body_html" type="html">
+<div style="margin:0; padding:0; font-family:Arial, sans-serif; font-size:13px;">
+    <p style="margin:0 0 8px 0;">Hola,</p>
+    <p style="margin:0;">
+        La orden de compra <strong t-out="object.name or ''">P00015</strong> de
+        <t t-out="object.company_id.name or ''">YourCompany</t> requiere tu aprobación.
+    </p>
+    <table style="width:100%; border-collapse:collapse; font-size:13px; margin:12px 0;">
+        <tr>
+            <td style="padding:4px 8px; color:#7C7BAD; width:38%;">Orden</td>
+            <td style="padding:4px 8px;"><strong t-out="object.name or ''">P00015</strong></td>
+        </tr>
+        <tr>
+            <td style="padding:4px 8px; color:#7C7BAD;">Proveedor</td>
+            <td style="padding:4px 8px;" t-out="object.partner_id.display_name or ''">Azure Interior</td>
+        </tr>
+        <tr t-if="object.partner_ref">
+            <td style="padding:4px 8px; color:#7C7BAD;">Referencia proveedor</td>
+            <td style="padding:4px 8px;" t-out="object.partner_ref">REF_XXX</td>
+        </tr>
+        <tr>
+            <td style="padding:4px 8px; color:#7C7BAD;">Importe total</td>
+            <td style="padding:4px 8px;"><strong t-out="format_amount(object.amount_total, object.currency_id)">S/ 1,200.00</strong></td>
+        </tr>
+        <tr t-if="object.requested_by">
+            <td style="padding:4px 8px; color:#7C7BAD;">Solicitado por</td>
+            <td style="padding:4px 8px;" t-out="object.requested_by.name">Juan Pérez</td>
+        </tr>
+        <tr t-if="object.date_order">
+            <td style="padding:4px 8px; color:#7C7BAD;">Fecha de la orden</td>
+            <td style="padding:4px 8px;" t-out="format_datetime(object.date_order, tz=user.tz, dt_format='dd/MM/yyyy HH:mm')">01/01/2026 10:00</td>
+        </tr>
+    </table>
+    <div style="margin:16px 0;">
+        <a t-attf-href="{{ object.get_base_url() }}/odoo/purchase.order/{{ object.id }}"
+           style="background-color:#875A7B; padding:10px 18px; text-decoration:none; color:#FFFFFF; border-radius:5px; font-size:13px; display:inline-block;">Ver la orden de compra</a>
+    </div>
+    <p style="margin:0; color:#7C7BAD;">
+        Puedes aprobarla o rechazarla desde la app móvil de Odoo o desde el enlace anterior.
+    </p>
+</div>
+        </field>
+    </record>
+
+    <record id="mail_template_po_approved" model="mail.template">
+        <field name="name">Compras: Orden aprobada</field>
+        <field name="model_id" ref="purchase.model_purchase_order"/>
+        <field name="subject">Orden aprobada: {{ object.name }}</field>
+        <field name="email_from">{{ object.company_id.email_formatted or user.email_formatted }}</field>
+        <field name="partner_to" eval="False"/>
+        <field name="description">Enviada al solicitante cuando su orden de compra es aprobada</field>
+        <field name="auto_delete" eval="True"/>
+        <field name="body_html" type="html">
+<div style="margin:0; padding:0; font-family:Arial, sans-serif; font-size:13px;">
+    <p style="margin:0 0 8px 0;">Hola <t t-out="object.requested_by.name or ''">Juan Pérez</t>,</p>
+    <p style="margin:0;">
+        Tu orden de compra <strong t-out="object.name or ''">P00015</strong> fue
+        <strong style="color:#28a745;">aprobada</strong><t t-if="object.approved_by"> por <t t-out="object.approved_by.name"/></t>.
+    </p>
+    <p style="margin:8px 0 0 0;" t-if="object.state == 'approved'">
+        Queda pendiente de liberarse como Orden de Compra definitiva.
+    </p>
+    <table style="width:100%; border-collapse:collapse; font-size:13px; margin:12px 0;">
+        <tr>
+            <td style="padding:4px 8px; color:#7C7BAD; width:38%;">Orden</td>
+            <td style="padding:4px 8px;"><strong t-out="object.name or ''">P00015</strong></td>
+        </tr>
+        <tr>
+            <td style="padding:4px 8px; color:#7C7BAD;">Proveedor</td>
+            <td style="padding:4px 8px;" t-out="object.partner_id.display_name or ''">Azure Interior</td>
+        </tr>
+        <tr t-if="object.partner_ref">
+            <td style="padding:4px 8px; color:#7C7BAD;">Referencia proveedor</td>
+            <td style="padding:4px 8px;" t-out="object.partner_ref">REF_XXX</td>
+        </tr>
+        <tr>
+            <td style="padding:4px 8px; color:#7C7BAD;">Importe total</td>
+            <td style="padding:4px 8px;"><strong t-out="format_amount(object.amount_total, object.currency_id)">S/ 1,200.00</strong></td>
+        </tr>
+        <tr t-if="object.requested_by">
+            <td style="padding:4px 8px; color:#7C7BAD;">Solicitado por</td>
+            <td style="padding:4px 8px;" t-out="object.requested_by.name">Juan Pérez</td>
+        </tr>
+        <tr t-if="object.date_order">
+            <td style="padding:4px 8px; color:#7C7BAD;">Fecha de la orden</td>
+            <td style="padding:4px 8px;" t-out="format_datetime(object.date_order, tz=user.tz, dt_format='dd/MM/yyyy HH:mm')">01/01/2026 10:00</td>
+        </tr>
+    </table>
+    <div style="margin:16px 0;">
+        <a t-attf-href="{{ object.get_base_url() }}/odoo/purchase.order/{{ object.id }}"
+           style="background-color:#875A7B; padding:10px 18px; text-decoration:none; color:#FFFFFF; border-radius:5px; font-size:13px; display:inline-block;">Ver la orden de compra</a>
+    </div>
+</div>
+        </field>
+    </record>
+
+    <record id="mail_template_po_rejected" model="mail.template">
+        <field name="name">Compras: Orden rechazada</field>
+        <field name="model_id" ref="purchase.model_purchase_order"/>
+        <field name="subject">Orden rechazada: {{ object.name }}</field>
+        <field name="email_from">{{ object.company_id.email_formatted or user.email_formatted }}</field>
+        <field name="partner_to" eval="False"/>
+        <field name="description">Enviada al solicitante cuando su orden de compra es rechazada</field>
+        <field name="auto_delete" eval="True"/>
+        <field name="body_html" type="html">
+<div style="margin:0; padding:0; font-family:Arial, sans-serif; font-size:13px;">
+    <p style="margin:0 0 8px 0;">Hola <t t-out="object.requested_by.name or ''">Juan Pérez</t>,</p>
+    <p style="margin:0;">
+        Tu orden de compra <strong t-out="object.name or ''">P00015</strong> fue
+        <strong style="color:#dc3545;">rechazada</strong> por <t t-out="user.name or ''">Ana Torres</t>.
+    </p>
+    <div t-if="reject_reason" style="margin:12px 0; padding:10px 12px; border-left:3px solid #dc3545; background-color:#f8f9fa;">
+        <span style="color:#7C7BAD;">Motivo</span><br/>
+        <t t-out="reject_reason">Presupuesto excedido</t>
+    </div>
+    <table style="width:100%; border-collapse:collapse; font-size:13px; margin:12px 0;">
+        <tr>
+            <td style="padding:4px 8px; color:#7C7BAD; width:38%;">Orden</td>
+            <td style="padding:4px 8px;"><strong t-out="object.name or ''">P00015</strong></td>
+        </tr>
+        <tr>
+            <td style="padding:4px 8px; color:#7C7BAD;">Proveedor</td>
+            <td style="padding:4px 8px;" t-out="object.partner_id.display_name or ''">Azure Interior</td>
+        </tr>
+        <tr t-if="object.partner_ref">
+            <td style="padding:4px 8px; color:#7C7BAD;">Referencia proveedor</td>
+            <td style="padding:4px 8px;" t-out="object.partner_ref">REF_XXX</td>
+        </tr>
+        <tr>
+            <td style="padding:4px 8px; color:#7C7BAD;">Importe total</td>
+            <td style="padding:4px 8px;"><strong t-out="format_amount(object.amount_total, object.currency_id)">S/ 1,200.00</strong></td>
+        </tr>
+        <tr t-if="object.requested_by">
+            <td style="padding:4px 8px; color:#7C7BAD;">Solicitado por</td>
+            <td style="padding:4px 8px;" t-out="object.requested_by.name">Juan Pérez</td>
+        </tr>
+        <tr t-if="object.date_order">
+            <td style="padding:4px 8px; color:#7C7BAD;">Fecha de la orden</td>
+            <td style="padding:4px 8px;" t-out="format_datetime(object.date_order, tz=user.tz, dt_format='dd/MM/yyyy HH:mm')">01/01/2026 10:00</td>
+        </tr>
+    </table>
+    <div style="margin:16px 0;">
+        <a t-attf-href="{{ object.get_base_url() }}/odoo/purchase.order/{{ object.id }}"
+           style="background-color:#875A7B; padding:10px 18px; text-decoration:none; color:#FFFFFF; border-radius:5px; font-size:13px; display:inline-block;">Ver la orden de compra</a>
+    </div>
+</div>
+        </field>
+    </record>
+
+    <record id="mail_template_po_released" model="mail.template">
+        <field name="name">Compras: Orden liberada</field>
+        <field name="model_id" ref="purchase.model_purchase_order"/>
+        <field name="subject">Orden confirmada: {{ object.name }}</field>
+        <field name="email_from">{{ object.company_id.email_formatted or user.email_formatted }}</field>
+        <field name="partner_to" eval="False"/>
+        <field name="description">Enviada al solicitante cuando la orden se libera como Orden de Compra</field>
+        <field name="auto_delete" eval="True"/>
+        <field name="body_html" type="html">
+<div style="margin:0; padding:0; font-family:Arial, sans-serif; font-size:13px;">
+    <p style="margin:0 0 8px 0;">Hola <t t-out="object.requested_by.name or ''">Juan Pérez</t>,</p>
+    <p style="margin:0;">
+        Tu solicitud <strong t-out="object.name or ''">P00015</strong> fue liberada como
+        Orden de Compra definitiva. Ya puede recepcionarse y facturarse.
+    </p>
+    <table style="width:100%; border-collapse:collapse; font-size:13px; margin:12px 0;">
+        <tr>
+            <td style="padding:4px 8px; color:#7C7BAD; width:38%;">Orden</td>
+            <td style="padding:4px 8px;"><strong t-out="object.name or ''">P00015</strong></td>
+        </tr>
+        <tr>
+            <td style="padding:4px 8px; color:#7C7BAD;">Proveedor</td>
+            <td style="padding:4px 8px;" t-out="object.partner_id.display_name or ''">Azure Interior</td>
+        </tr>
+        <tr t-if="object.partner_ref">
+            <td style="padding:4px 8px; color:#7C7BAD;">Referencia proveedor</td>
+            <td style="padding:4px 8px;" t-out="object.partner_ref">REF_XXX</td>
+        </tr>
+        <tr>
+            <td style="padding:4px 8px; color:#7C7BAD;">Importe total</td>
+            <td style="padding:4px 8px;"><strong t-out="format_amount(object.amount_total, object.currency_id)">S/ 1,200.00</strong></td>
+        </tr>
+        <tr t-if="object.requested_by">
+            <td style="padding:4px 8px; color:#7C7BAD;">Solicitado por</td>
+            <td style="padding:4px 8px;" t-out="object.requested_by.name">Juan Pérez</td>
+        </tr>
+        <tr t-if="object.date_order">
+            <td style="padding:4px 8px; color:#7C7BAD;">Fecha de la orden</td>
+            <td style="padding:4px 8px;" t-out="format_datetime(object.date_order, tz=user.tz, dt_format='dd/MM/yyyy HH:mm')">01/01/2026 10:00</td>
+        </tr>
+    </table>
+    <div style="margin:16px 0;">
+        <a t-attf-href="{{ object.get_base_url() }}/odoo/purchase.order/{{ object.id }}"
+           style="background-color:#875A7B; padding:10px 18px; text-decoration:none; color:#FFFFFF; border-radius:5px; font-size:13px; display:inline-block;">Ver la orden de compra</a>
+    </div>
+</div>
+        </field>
+    </record>
+
+</odoo>

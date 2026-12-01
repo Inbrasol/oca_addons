@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_pricelist_qty_rule_tree" model="ir.ui.view">
+        <field name="name">product.pricelist.qty.rule.tree</field>
+        <field name="model">product.pricelist.qty.rule</field>
+        <field name="arch" type="xml">
+            <list string="Reglas de precio por cantidad">
+                <field name="name"/>
+                <field name="pricelist_id"/>
+                <field name="target_type"/>
+                <field name="product_tmpl_id" optional="show"/>
+                <field name="categ_id" optional="show"/>
+                <field name="item_count" string="Items"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_pricelist_qty_rule_form" model="ir.ui.view">
+        <field name="name">product.pricelist.qty.rule.form</field>
+        <field name="model">product.pricelist.qty.rule</field>
+        <field name="arch" type="xml">
+            <form string="Regla de precio por cantidad">
+                <header>
+                    <button name="action_generate_items" type="object"
+                            string="Generar tarifa" class="btn-primary"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_items" type="object"
+                                class="oe_stat_button" icon="fa-list-ul"
+                                invisible="item_count == 0">
+                            <field name="item_count" widget="statinfo" string="Items"/>
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="Ej. Pernos - Mayoreo"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="pricelist_id"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                            <field name="currency_id" invisible="1"/>
+                        </group>
+                        <group>
+                            <field name="target_type" widget="radio"/>
+                            <field name="product_tmpl_id"
+                                   invisible="target_type != 'product'"
+                                   required="target_type == 'product'"/>
+                            <field name="categ_id"
+                                   invisible="target_type != 'category'"
+                                   required="target_type == 'category'"/>
+                        </group>
+                    </group>
+                    <group string="Base de cálculo (para Factor y Descuento)">
+                        <field name="base"/>
+                        <field name="base_pricelist_id"
+                               invisible="base != 'pricelist'"
+                               required="base == 'pricelist'"/>
+                    </group>
+                    <separator string="Escalones por cantidad"/>
+                    <field name="allowed_uom_ids" invisible="1" widget="many2many_tags"/>
+                    <field name="line_ids">
+                        <list editable="bottom">
+                            <field name="allowed_uom_ids" column_invisible="1" widget="many2many_tags"/>
+                            <field name="min_qty"/>
+                            <field name="product_uom_id"
+                                   options="{'no_create': True}"
+                                   domain="[('id', 'in', allowed_uom_ids)]"
+                                   optional="show"/>
+                            <field name="compute_mode"/>
+                            <field name="fixed_price"
+                                   invisible="compute_mode != 'fixed'"/>
+                            <field name="factor"
+                                   invisible="compute_mode != 'factor'"/>
+                            <field name="discount"
+                                   invisible="compute_mode != 'discount'"/>
+                            <field name="currency_id" column_invisible="1"/>
+                            <field name="pricelist_item_id" readonly="1" optional="hide"/>
+                        </list>
+                    </field>
+                    <p class="text-muted">
+                        Tras editar los escalones, pulsa <b>Generar tarifa</b> para
+                        crear/actualizar los items de la lista de precios. Estos
+                        items aplican automáticamente en cotizaciones y en Punto de Venta.
+                    </p>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_pricelist_qty_rule_search" model="ir.ui.view">
+        <field name="name">product.pricelist.qty.rule.search</field>
+        <field name="model">product.pricelist.qty.rule</field>
+        <field name="arch" type="xml">
+            <search string="Buscar reglas">
+                <field name="name"/>
+                <field name="pricelist_id"/>
+                <field name="product_tmpl_id"/>
+                <field name="categ_id"/>
+                <filter string="Por producto" name="f_product"
+                        domain="[('target_type','=','product')]"/>
+                <filter string="Por categoría" name="f_category"
+                        domain="[('target_type','=','category')]"/>
+                <group>
+                    <filter string="Lista de precios" name="group_pricelist"
+                            context="{'group_by': 'pricelist_id'}"/>
+                    <filter string="Aplicar a" name="group_target"
+                            context="{'group_by': 'target_type'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_pricelist_qty_rule" model="ir.actions.act_window">
+        <field name="name">Precios por cantidad</field>
+        <field name="res_model">product.pricelist.qty.rule</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_pricelist_qty_rule_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Crea tu primera regla de precio por cantidad</p>
+            <p>Define escalones (cantidad mínima + precio fijo, factor o descuento) por
+               producto o categoría. Al generar, se crean los items de la lista de precios
+               nativa que aplican en Ventas y Punto de Venta.</p>
+        </field>
+    </record>
+
+    <menuitem id="menu_pricelist_qty_rule"
+              name="Reglas por fórmula"
+              parent="sale.product_menu_catalog"
+              action="action_pricelist_qty_rule"
+              groups="product.group_product_pricelist"
+              sequence="35"/>
+
+</odoo>

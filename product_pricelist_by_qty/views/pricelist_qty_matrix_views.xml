@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_pricelist_qty_matrix_pivot" model="ir.ui.view">
+        <field name="name">product.pricelist.qty.matrix.pivot</field>
+        <field name="model">product.pricelist.qty.matrix</field>
+        <field name="arch" type="xml">
+            <pivot string="Precios por cantidad" disable_linking="1">
+                <field name="product_id" type="row"/>
+                <field name="min_qty" type="col"/>
+                <field name="price" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="view_pricelist_qty_matrix_tree" model="ir.ui.view">
+        <field name="name">product.pricelist.qty.matrix.tree</field>
+        <field name="model">product.pricelist.qty.matrix</field>
+        <field name="arch" type="xml">
+            <list string="Precios por cantidad" create="0" edit="0" delete="0">
+                <field name="default_code" optional="show"/>
+                <field name="product_id"/>
+                <field name="categ_id" optional="hide"/>
+                <field name="min_qty"/>
+                <field name="price" widget="monetary"/>
+                <field name="currency_id" column_invisible="1"/>
+                <field name="pricelist_id" column_invisible="1"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_pricelist_qty_matrix_search" model="ir.ui.view">
+        <field name="name">product.pricelist.qty.matrix.search</field>
+        <field name="model">product.pricelist.qty.matrix</field>
+        <field name="arch" type="xml">
+            <search string="Precios por cantidad">
+                <field name="product_id"/>
+                <field name="pricelist_id"/>
+                <field name="categ_id"/>
+                <group>
+                    <filter string="Lista de precios" name="g_pricelist"
+                            context="{'group_by': 'pricelist_id'}"/>
+                    <filter string="Categoría" name="g_categ"
+                            context="{'group_by': 'categ_id'}"/>
+                    <filter string="Cantidad mínima" name="g_minqty"
+                            context="{'group_by': 'min_qty'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_pricelist_qty_matrix" model="ir.actions.act_window">
+        <field name="name">Tabla de precios por cantidad</field>
+        <field name="res_model">product.pricelist.qty.matrix</field>
+        <field name="view_mode">pivot,list</field>
+        <field name="search_view_id" ref="view_pricelist_qty_matrix_search"/>
+        <field name="context">{'pivot_row_groupby': ['product_id'], 'pivot_column_groupby': ['min_qty'], 'pivot_measures': ['price']}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No hay datos para mostrar</p>
+            <p>Abre una lista de precios y pulsa <b>Tabla por cantidad</b>, o usa el
+               asistente, para generar la tabla de precios por producto y rango.</p>
+        </field>
+    </record>
+
+    <!-- Botón directo en la lista de precios -->
+    <record id="product_pricelist_view_qty_matrix" model="ir.ui.view">
+        <field name="name">product.pricelist.form.qty.matrix</field>
+        <field name="model">product.pricelist</field>
+        <field name="inherit_id" ref="product.product_pricelist_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet" position="before">
+                <header>
+                    <button name="action_open_qty_matrix" type="object"
+                            string="Tabla por cantidad" class="btn-secondary"/>
+                </header>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

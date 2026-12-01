@@ -1,0 +1,180 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* endpoint_route_handler
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-04-08 00:00+0000\n"
+"PO-Revision-Date: 2026-04-08 00:00+0000\n"
+"Last-Translator: \n"
+"Language-Team: Spanish (Panama)\n"
+"Language: es_PA\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: endpoint_route_handler
+#: model:ir.model,name:endpoint_route_handler.model_endpoint_route_handler
+msgid "Endpoint Route handler"
+msgstr "Manejador de Rutas de Endpoint"
+
+#. module: endpoint_route_handler
+#: model:ir.model,name:endpoint_route_handler.model_endpoint_route_handler_tool
+msgid "Endpoint Route handler tool"
+msgstr "Herramienta de Manejador de Rutas de Endpoint"
+
+#. module: endpoint_route_handler
+#: model:ir.model,name:endpoint_route_handler.model_endpoint_route_sync_mixin
+msgid "Endpoint Route sync mixin"
+msgstr "Mixin de Sincronización de Rutas de Endpoint"
+
+#. module: endpoint_route_handler
+#: model:ir.model.fields,field_description:endpoint_route_handler.field_endpoint_route_handler__name
+msgid "Name"
+msgstr "Nombre"
+
+#. module: endpoint_route_handler
+#: model:ir.model.fields,field_description:endpoint_route_handler.field_endpoint_route_handler__route
+msgid "Route"
+msgstr "Ruta"
+
+#. module: endpoint_route_handler
+#: model:ir.model.fields,field_description:endpoint_route_handler.field_endpoint_route_handler__route_group
+msgid "Route Group"
+msgstr "Grupo de Ruta"
+
+#. module: endpoint_route_handler
+#: model:ir.model.fields,help:endpoint_route_handler.field_endpoint_route_handler__route_group
+msgid "Use this to classify routes together"
+msgstr "Use esto para clasificar rutas juntas"
+
+#. module: endpoint_route_handler
+#: model:ir.model.fields,field_description:endpoint_route_handler.field_endpoint_route_handler__route_type
+msgid "Route Type"
+msgstr "Tipo de Ruta"
+
+#. module: endpoint_route_handler
+#: model:ir.model.fields,field_description:endpoint_route_handler.field_endpoint_route_handler__auth_type
+msgid "Auth Type"
+msgstr "Tipo de Autenticación"
+
+#. module: endpoint_route_handler
+#: model:ir.model.fields,field_description:endpoint_route_handler.field_endpoint_route_handler__request_content_type
+msgid "Request Content Type"
+msgstr "Tipo de Contenido de Solicitud"
+
+#. module: endpoint_route_handler
+#: model:ir.model.fields,field_description:endpoint_route_handler.field_endpoint_route_handler__request_method
+msgid "Request Method"
+msgstr "Método de Solicitud"
+
+#. module: endpoint_route_handler
+#: model:ir.model.fields,field_description:endpoint_route_handler.field_endpoint_route_handler__endpoint_hash
+msgid "Endpoint Hash"
+msgstr "Hash del Endpoint"
+
+#. module: endpoint_route_handler
+#: model:ir.model.fields,help:endpoint_route_handler.field_endpoint_route_handler__endpoint_hash
+msgid "Identify the route with its main params"
+msgstr "Identifica la ruta con sus parámetros principales"
+
+#. module: endpoint_route_handler
+#: model:ir.model.fields,field_description:endpoint_route_handler.field_endpoint_route_handler__csrf
+msgid "CSRF"
+msgstr "CSRF"
+
+#. module: endpoint_route_handler
+#: model:ir.model.fields,field_description:endpoint_route_handler.field_endpoint_route_handler__readonly
+msgid "Readonly"
+msgstr "Solo lectura"
+
+#. module: endpoint_route_handler
+#: model:ir.model.fields,field_description:endpoint_route_handler.field_endpoint_route_sync_mixin__active
+msgid "Active"
+msgstr "Activo"
+
+#. module: endpoint_route_handler
+#: model:ir.model.fields,field_description:endpoint_route_handler.field_endpoint_route_sync_mixin__registry_sync
+msgid "Registry Sync"
+msgstr "Sincronización de Registro"
+
+#. module: endpoint_route_handler
+#: model:ir.model.fields,help:endpoint_route_handler.field_endpoint_route_sync_mixin__registry_sync
+msgid "ON: the record has been modified and registry was not notified.\nNo change will be active until this flag is set to false via proper action.\n\nOFF: record in line with the registry, nothing to do."
+msgstr "ENCENDIDO: el registro ha sido modificado y el registro no fue notificado.\nNingún cambio estará activo hasta que esta bandera se establezca en falso mediante la acción apropiada.\n\nAPAGADO: registro alineado con el registro, nada que hacer."
+
+#. module: endpoint_route_handler
+#: model:ir.model.fields,selection:endpoint_route_handler.field_endpoint_route_handler__route_type
+msgid "HTTP"
+msgstr "HTTP"
+
+#. module: endpoint_route_handler
+#: model:ir.model.fields,selection:endpoint_route_handler.field_endpoint_route_handler__route_type
+msgid "JSON"
+msgstr "JSON"
+
+#. module: endpoint_route_handler
+#: model:ir.model.fields,selection:endpoint_route_handler.field_endpoint_route_handler__auth_type
+msgid "Public"
+msgstr "Público"
+
+#. module: endpoint_route_handler
+#: model:ir.model.fields,selection:endpoint_route_handler.field_endpoint_route_handler__auth_type
+msgid "User"
+msgstr "Usuario"
+
+#. module: endpoint_route_handler
+#: model:ir.model.fields,selection:endpoint_route_handler.field_endpoint_route_handler__request_content_type
+msgid "None"
+msgstr "Ninguno"
+
+#. module: endpoint_route_handler
+#: model:ir.model.fields,selection:endpoint_route_handler.field_endpoint_route_handler__request_content_type
+msgid "Text"
+msgstr "Texto"
+
+#. module: endpoint_route_handler
+#: model:ir.model.fields,selection:endpoint_route_handler.field_endpoint_route_handler__request_content_type
+msgid "CSV"
+msgstr "CSV"
+
+#. module: endpoint_route_handler
+#: model:ir.model.fields,selection:endpoint_route_handler.field_endpoint_route_handler__request_content_type
+msgid "XML"
+msgstr "XML"
+
+#. module: endpoint_route_handler
+#: model:ir.model.fields,selection:endpoint_route_handler.field_endpoint_route_handler__request_content_type
+msgid "Form"
+msgstr "Formulario"
+
+#. module: endpoint_route_handler
+#: model:ir.model.fields,selection:endpoint_route_handler.field_endpoint_route_handler__request_content_type
+msgid "JSON_UTF8 (Deprecated)"
+msgstr "JSON_UTF8 (Obsoleto)"
+
+#. module: endpoint_route_handler
+#: model:ir.model.constraints,message:endpoint_route_handler.constraint_endpoint_route_handler_endpoint_route_unique
+msgid "You can register an endpoint route only once."
+msgstr "Solo puede registrar una ruta de endpoint una vez."
+
+#. module: endpoint_route_handler
+#: code:addons/endpoint_route_handler/models/endpoint_route_handler.py:0
+#, python-format
+msgid "Non unique route(s): %(routes)s.\nFound in model(s): %(models)s.\n"
+msgstr "Ruta(s) no única(s): %(routes)s.\nEncontrada(s) en modelo(s): %(models)s.\n"
+
+#. module: endpoint_route_handler
+#: code:addons/endpoint_route_handler/models/endpoint_route_handler.py:0
+#, python-format
+msgid "`%(name)s` uses a blacklisted routed = `%(route)s`"
+msgstr "`%(name)s` usa una ruta en lista negra = `%(route)s`"
+
+#. module: endpoint_route_handler
+#: code:addons/endpoint_route_handler/models/endpoint_route_handler.py:0
+#, python-format
+msgid "Request content type is required for POST and PUT."
+msgstr "El tipo de contenido de la solicitud es obligatorio para POST y PUT."

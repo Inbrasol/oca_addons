@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<odoo>
+    <record id="view_account_invoice_report_search_partner_type" model="ir.ui.view">
+        <field name="inherit_id" ref="account.view_account_invoice_report_search" />
+        <field name="model">account.invoice.report</field>
+        <field name="arch" type="xml">
+            <filter name="category_product" position="after">
+                <filter
+                    string="Tipo de Empresa"
+                    name="partner_company_type"
+                    context="{'group_by':'partner_company_type_id'}"
+                />
+                <filter
+                    string="Tipo de Cliente"
+                    name="partner_client_type"
+                    context="{'group_by':'partner_client_type_id'}"
+                />
+                <filter
+                    string="Perfil de Empresa"
+                    name="partner_company_profile"
+                    context="{'group_by':'partner_company_profile_id'}"
+                />
+                <filter
+                    string="Perfil de Cliente"
+                    name="partner_client_profile"
+                    context="{'group_by':'partner_client_profile_id'}"
+                />
+            </filter>
+        </field>
+    </record>
+</odoo>

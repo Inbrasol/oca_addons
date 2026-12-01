@@ -1,0 +1,28 @@
+<!-- License AGPL-3.0 or later (http://www.gnu.org/licenses/agpl). -->
+<odoo>
+
+    <record id="view_users_form" model="ir.ui.view">
+        <field name="name">res.users.form - purchase_order_approved</field>
+        <field name="model">res.users</field>
+        <field name="inherit_id" ref="base.view_users_form" />
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='access_rights']" position="after">
+                <page name="purchase_approval" string="Compras" invisible="share">
+                    <group>
+                        <field
+                            name="purchase_approver_ids"
+                            widget="many2many_tags"
+                            options="{'no_create': True}"
+                        />
+                    </group>
+                    <div class="text-muted">
+                        Usuarios que aprueban o rechazan las órdenes de compra solicitadas por este usuario.
+                        Solo se aplica si la opción <b>Aprobador por usuario</b> está activa en Ajustes &gt; Compras;
+                        si se deja vacío se usan los aprobadores de la compañía.
+                    </div>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

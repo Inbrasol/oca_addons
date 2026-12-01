@@ -1,0 +1,15 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_pricelist_qty_rule_user,product.pricelist.qty.rule.user,model_product_pricelist_qty_rule,sales_team.group_sale_salesman,1,0,0,0
+access_pricelist_qty_rule_manager,product.pricelist.qty.rule.manager,model_product_pricelist_qty_rule,sales_team.group_sale_manager,1,1,1,1
+access_pricelist_qty_rule_line_user,product.pricelist.qty.rule.line.user,model_product_pricelist_qty_rule_line,sales_team.group_sale_salesman,1,0,0,0
+access_pricelist_qty_rule_line_manager,product.pricelist.qty.rule.line.manager,model_product_pricelist_qty_rule_line,sales_team.group_sale_manager,1,1,1,1
+access_pricelist_qty_matrix_user,product.pricelist.qty.matrix.user,model_product_pricelist_qty_matrix,sales_team.group_sale_salesman,1,1,1,1
+access_pricelist_qty_matrix_manager,product.pricelist.qty.matrix.manager,model_product_pricelist_qty_matrix,sales_team.group_sale_manager,1,1,1,1
+access_pricelist_qty_plan_user,product.pricelist.qty.plan.user,model_product_pricelist_qty_plan,sales_team.group_sale_salesman,1,0,0,0
+access_pricelist_qty_plan_manager,product.pricelist.qty.plan.manager,model_product_pricelist_qty_plan,sales_team.group_sale_manager,1,1,1,1
+access_pricelist_qty_plan_range_user,product.pricelist.qty.plan.range.user,model_product_pricelist_qty_plan_range,sales_team.group_sale_salesman,1,0,0,0
+access_pricelist_qty_plan_range_manager,product.pricelist.qty.plan.range.manager,model_product_pricelist_qty_plan_range,sales_team.group_sale_manager,1,1,1,1
+access_pricelist_qty_plan_cell_user,product.pricelist.qty.plan.cell.user,model_product_pricelist_qty_plan_cell,sales_team.group_sale_salesman,1,0,0,0
+access_pricelist_qty_plan_cell_manager,product.pricelist.qty.plan.cell.manager,model_product_pricelist_qty_plan_cell,sales_team.group_sale_manager,1,1,1,1
+access_pricelist_qty_plan_import,product.pricelist.qty.plan.import,model_product_pricelist_qty_plan_import,sales_team.group_sale_manager,1,1,1,1
+access_product_pricelist_item_qty_manager,product.pricelist.item.qty.manager,product.model_product_pricelist_item,sales_team.group_sale_manager,1,1,1,1

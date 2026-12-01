@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!-- Copyright 2026 INBRASOL
+     License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl). -->
+<odoo>
+    <record id="view_picking_form_auto_lot_wizard" model="ir.ui.view">
+        <field name="name">stock.picking.form.auto.lot.wizard</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock.view_picking_form" />
+        <field name="arch" type="xml">
+            <xpath expr="//header/button[@name='button_validate'][last()]" position="after">
+                <button name="%(stock_picking_auto_create_lot.action_stock_picking_auto_lot_wizard)d"
+                        type="action"
+                        string="Crear lotes"
+                        groups="stock.group_stock_user"
+                        invisible="state in ('done', 'cancel') or not has_tracking"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>
