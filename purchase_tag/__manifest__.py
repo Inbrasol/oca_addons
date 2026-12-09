@@ -5,7 +5,7 @@
 {
     "name": "Purchase Tags",
     "summary": "Allows to add multiple tags to purchase orders",
-    "version": "19.0.1.0.1",
+    "version": "19.0.1.0.2",
     "author": "ForgeFlow, Odoo Community Association (OCA), Inbrasol",
     "website": "https://github.com/OCA/purchase-workflow",
     "category": "Purchases",

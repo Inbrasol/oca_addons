@@ -26,7 +26,7 @@ class ResPartner(models.Model):
 
             if record.same_vat_partner_id:
                 raise ValidationError(
-                    self.env["ir.translation"]._(
+                    self.env._(
                         "The VAT %(vat)s already exists in another partner.",
                         vat=record.vat,
                     )
