@@ -215,8 +215,8 @@ class ProductPricelistQtyRuleLine(models.Model):
         "uom.uom",
         string="Unidad de medida",
         help="Opcional. Si se indica, el precio de este escalón corresponde a "
-        "esa unidad de medida (Docena, Caja, ...) y el POS lo ofrece como "
-        "precio por UdM. Déjalo vacío para un precio por la unidad base.",
+        "esa unidad de medida (Docena, Caja, ...) y aplica al vender en ella, en "
+        "Ventas y Punto de Venta. Déjalo vacío para un precio por la unidad base.",
     )
     min_qty = fields.Float(
         string="Cantidad mínima",

@@ -11,8 +11,48 @@
         <field name="inherit_id" ref="product.product_pricelist_item_form_view"/>
         <field name="arch" type="xml">
             <field name="min_quantity" position="after">
-                <field name="product_uom_id" options="{'no_create': True}"/>
+                <field name="product_uom_id" options="{'no_create': True}"
+                       placeholder="Unidad base del producto"/>
             </field>
+            <!-- "por Unidad" solo es cierto si la regla no tiene unidad propia -->
+            <xpath expr="//div[field[@name='fixed_price']]/span" position="attributes">
+                <attribute name="invisible">product_uom_id or not product_uom_name</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Listas estándar de reglas: sin la unidad, un precio por caja parece un
+         precio por unidad. -->
+    <record id="product_pricelist_item_tree_view_uom" model="ir.ui.view">
+        <field name="name">product.pricelist.item.list.uom</field>
+        <field name="model">product.pricelist.item</field>
+        <field name="inherit_id" ref="product.product_pricelist_item_tree_view"/>
+        <field name="arch" type="xml">
+            <field name="min_quantity" position="before">
+                <field name="product_uom_id" string="UdM" options="{'no_create': True}"/>
+            </field>
+        </field>
+    </record>
+
+    <record id="product_pricelist_item_tree_view_from_product_uom" model="ir.ui.view">
+        <field name="name">product.pricelist.item.list.from.product.uom</field>
+        <field name="model">product.pricelist.item</field>
+        <field name="inherit_id" ref="product.product_pricelist_item_tree_view_from_product"/>
+        <field name="arch" type="xml">
+            <field name="min_quantity" position="before">
+                <field name="product_uom_id" string="UdM" options="{'no_create': True}"/>
+            </field>
+        </field>
+    </record>
+
+    <record id="product_pricelist_view_form_uom" model="ir.ui.view">
+        <field name="name">product.pricelist.form.uom</field>
+        <field name="model">product.pricelist</field>
+        <field name="inherit_id" ref="product.product_pricelist_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='item_ids']/list/field[@name='min_quantity']" position="before">
+                <field name="product_uom_id" string="UdM"/>
+            </xpath>
         </field>
     </record>
 

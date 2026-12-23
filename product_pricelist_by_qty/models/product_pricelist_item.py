@@ -9,12 +9,11 @@ class ProductPricelistItem(models.Model):
     product_uom_id = fields.Many2one(
         "uom.uom",
         string="Unidad de medida",
-        help="Si se indica, este item representa el precio para esa unidad de "
-        "medida (p. ej. Docena, Caja). El Punto de Venta lo ofrece como "
-        "'precio por unidad de medida' en el selector de la línea. Estos "
-        "items NO intervienen en el cálculo automático de precio por unidad "
-        "base (Ventas y POS estándar): solo aplican cuando el vendedor elige "
-        "esa unidad de medida.",
+        help="Vacío: el precio es por la unidad base del producto y se convierte "
+        "a la unidad en que se venda.\n"
+        "Con una unidad distinta de la base (Docena, Caja...): la regla solo "
+        "aplica cuando la línea se vende en esa unidad, y el precio fijo y la "
+        "cantidad mínima se expresan en ella. Vale para Ventas y Punto de Venta.",
     )
 
     # --- Trazabilidad: de dónde salió el item ---
@@ -58,14 +57,29 @@ class ProductPricelistItem(models.Model):
 
     def _is_applicable_for(self, product, qty_in_product_uom):
         """Los items con una unidad de medida DISTINTA de la unidad base del
-        producto son precios 'manuales' por UdM (docena, caja...): se excluyen
-        del cálculo automático de precio por unidad base para no distorsionar
-        Ventas ni el precio base del POS. Se aplican solo cuando el usuario
-        selecciona esa UdM en la línea del POS.
+        producto (docena, caja...) solo aplican cuando se vende en esa unidad,
+        que `product.pricelist._compute_price_rule` deja en el contexto. Sin
+        ella (precio por unidad base) se descartan.
+
+        Su `min_quantity` está en la unidad del item, así que se compara con la
+        cantidad de la operación y no con la convertida a la unidad base.
 
         En cambio, un item cuya UdM ES la unidad base del producto es una escala
-        de precio por cantidad normal (p. ej. 50 uds → 0.26): debe participar en
-        el cálculo automático como cualquier item nativo."""
+        de precio por cantidad normal (p. ej. 50 uds → 0.26): participa en el
+        cálculo automático como cualquier item nativo."""
         if self.product_uom_id and self.product_uom_id != product.uom_id:
-            return False
+            context = self.env.context
+            if context.get("pricelist_by_qty_uom_id") != self.product_uom_id.id:
+                return False
+            qty_in_product_uom = context.get("pricelist_by_qty_quantity") or 0.0
         return super()._is_applicable_for(product, qty_in_product_uom)
+
+    def _compute_price(self, product, quantity, uom, date, currency=None, **kwargs):
+        """El precio fijo de un item por UdM ya está en esa unidad: el core lo
+        tomaría como precio de la unidad base y lo multiplicaría por el factor.
+        Los demás modos parten del precio base, que el core ya convierte."""
+        if self.compute_price == "fixed" and self.product_uom_id and self.product_uom_id == uom:
+            return self.fixed_price
+        return super()._compute_price(
+            product, quantity, uom, date, currency=currency, **kwargs
+        )

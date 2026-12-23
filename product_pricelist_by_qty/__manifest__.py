@@ -4,7 +4,7 @@
     "name": "Product Pricelist by Quantity",
     "summary": "Precios escalonados por cantidad y segmento, configurables por "
     "producto en una sola tabla fácil de cargar.",
-    "version": "19.0.1.0.0",
+    "version": "19.0.2.0.0",
     "category": "Sales/Sales",
     "website": "https://github.com/OCA/product-attribute",
     "author": "INBRASOL, Odoo Community Association (OCA)",

@@ -196,7 +196,7 @@
                     con el nombre de la unidad de medida (p. ej. <i>PRECIO Mayorista</i>,
                     <i>UND MIN Mayorista</i>, <i>UDM Mayorista</i> = "Docena").
                     La columna UDM es opcional: si la llenas, ese precio se ofrece como
-                    precio por unidad de medida en el Punto de Venta.
+                    precio por unidad de medida en Ventas y en el Punto de Venta.
                     Sugerencia: usa el botón "Exportar plantilla Excel" para obtener el formato.
                 </p>
                 <footer>

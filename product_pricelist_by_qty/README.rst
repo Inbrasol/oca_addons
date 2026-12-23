@@ -36,8 +36,14 @@ Uso
 Notas
 =====
 
-* La ``cantidad mínima`` se expresa en la unidad de medida por defecto del
-  producto (igual que el ``min_quantity`` nativo).
+* Sin unidad de medida (o con la unidad base), el precio y la ``cantidad
+  mínima`` se expresan en la unidad base del producto, como en Odoo estándar.
+* Con otra unidad (Docena, Caja...), la regla solo aplica cuando se vende en esa
+  unidad, y el precio fijo y la cantidad mínima se expresan en ella. A igual
+  destino gana a las reglas de la unidad base. Ejemplo: Unidad a S/ 10 y Caja de
+  6 a S/ 50; una línea de 1 Caja sale a S/ 50 y una de 6 Unidades a S/ 60.
+* La unidad de cada precio se ve en la pestaña **Precios** de la ficha del
+  producto y en la propia lista de precios.
 * El modo **Precio fijo** ignora la base de cálculo.
 * Ejemplo "pernos": regla por categoría, base = Precio de venta, escalón
   min 1 factor 1.0, min 10 factor 0.9, min 50 factor 0.8.
